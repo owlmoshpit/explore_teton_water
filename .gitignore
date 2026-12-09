@@ -1,0 +1,16 @@
+# Python bytecode & local environments
+__pycache__/
+*.pyc
+.venv
+.venv*
+
+# Generated datasets, binaries, tiles, and rendered story media (hosted separately on object storage)
+data/
+static/media/
+dist/
+
+# Local OS & scratch artifacts
+.DS_Store
+*.log
+*.tmp
+*.bak

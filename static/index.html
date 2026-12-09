@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teton County Water Explorer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232c5d7c'/%3E%3Cpath d='M6 21c4-4 7-4 10 0s6 4 10 0' stroke='%23f7f6f2' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./app.css">
+</head>
+<body class="is-non-map">
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button type="button" id="btn-layers" class="btn-icon mobile-only is-hidden" aria-label="Toggle layers drawer" aria-expanded="false" aria-controls="layer-rail">
+        Layers
+      </button>
+      <h1 class="site-title">Teton County Water Explorer</h1>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="sr-only" for="focus-area-select">Focus area</label>
+      <select id="focus-area-select" class="select-compact" aria-label="Focus area">
+        <option value="all">All Valley</option>
+        <option value="wilson_fall_creek">Wilson &amp; Fall Creek</option>
+        <option value="fish_creek">Fish Creek</option>
+        <option value="flat_creek">Flat Creek</option>
+        <option value="hoback">Hoback</option>
+        <option value="jackson">Jackson</option>
+        <option value="grand_targhee">Grand Targhee / Alta</option>
+      </select>
+
+      <div class="segmented topbar-tabs" role="tablist" aria-label="Primary view">
+        <button type="button" id="tab-home" class="segmented-btn is-active" role="tab" aria-selected="true" data-view="home">Home</button>
+        <button type="button" id="tab-explore" class="segmented-btn" role="tab" aria-selected="false" data-view="explore">Explorer</button>
+        <button type="button" id="tab-posts" class="segmented-btn" role="tab" aria-selected="false" data-view="posts">Posts</button>
+        <button type="button" id="tab-wiki" class="segmented-btn" role="tab" aria-selected="false" data-view="wiki">Wiki</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 1. HOME VIEW (DEFAULT) -->
+    <section id="view-home" class="view-doc" aria-label="Teton County Water Explorer Home">
+      <div id="home-root" class="briefing-container briefing-container-wide">
+        <p class="micro-note">Loading Teton County Water Explorer…</p>
+      </div>
+    </section>
+
+    <!-- 2. UNIFIED 112-YEAR EXPLORER VIEW -->
+    <section id="view-explore" class="view-map is-hidden" aria-label="Interactive 112-year groundwater and geology explorer">
+      <div id="rail-backdrop" class="drawer-backdrop is-hidden" aria-hidden="true"></div>
+
+      <aside id="layer-rail" class="layer-rail" aria-label="Map layers and 112-year plume controls">
+        <div class="rail-mobile-header mobile-only">
+          <span class="rail-mobile-title">Plumes &amp; Layers</span>
+          <button type="button" id="btn-close-rail" class="btn-text">Close</button>
+        </div>
+
+        <!-- Section 1: 112-Year Contaminant Plumes (Always Open) -->
+        <div class="rail-section rail-section-plumes">
+          <h2 class="rail-heading">112-Year Contaminant Plumes (1915–2026)</h2>
+
+          <div class="plume-check-list" role="group" aria-label="Contaminant plume layers">
+            <label class="layer-row plume-check-row">
+              <input type="checkbox" id="toggle-plume-nitrate" data-plume="nitrate" checked>
+              <span class="plume-swatch" style="background:#a84a28;" aria-hidden="true"></span>
+              <span class="layer-label">Nitrate (NO₃-N)</span>
+              <span class="layer-count num">mg/L</span>
+            </label>
+
+            <label class="layer-row plume-check-row">
+              <input type="checkbox" id="toggle-plume-pfas" data-plume="pfas" checked>
+              <span class="plume-swatch" style="background:#2b5c8f;" aria-hidden="true"></span>
+              <span class="layer-label">PFAS (PFOA/PFOS)</span>
+              <span class="layer-count num">ppt</span>
+            </label>
+
+            <label class="layer-row plume-check-row">
+              <input type="checkbox" id="toggle-plume-ammonia" data-plume="ammonia">
+              <span class="plume-swatch" style="background:#b8821c;" aria-hidden="true"></span>
+              <span class="layer-label">Ammonia (NH₃-N)</span>
+              <span class="layer-count num">mg/L</span>
+            </label>
+
+            <label class="layer-row plume-check-row">
+              <input type="checkbox" id="toggle-plume-benzene" data-plume="benzene">
+              <span class="plume-swatch" style="background:#8c2d52;" aria-hidden="true"></span>
+              <span class="layer-label">Benzene / Fuel (LUST)</span>
+              <span class="layer-count num">ppb</span>
+            </label>
+
+            <label class="layer-row plume-check-row">
+              <input type="checkbox" id="toggle-plume-pesticides" data-plume="pesticides">
+              <span class="plume-swatch" style="background:#4a7342;" aria-hidden="true"></span>
+              <span class="layer-label">Pesticides / Turf</span>
+              <span class="layer-count num">ppb</span>
+            </label>
+
+            <label class="layer-row plume-check-row">
+              <input type="checkbox" id="toggle-plume-ecoli" data-plume="ecoli">
+              <span class="plume-swatch" style="background:#1d7a74;" aria-hidden="true"></span>
+              <span class="layer-label">E. coli Risk</span>
+              <span class="layer-count num">CFU</span>
+            </label>
+          </div>
+
+          <div class="plume-control-block">
+            <span class="subcontrol-label">Confidence Mode</span>
+            <div class="segmented plume-seg-full" role="group" aria-label="Confidence mode">
+              <button type="button" id="btn-conf-holistic" class="segmented-btn is-active" data-conf="holistic" aria-pressed="true">Verified + Estimated</button>
+              <button type="button" id="btn-conf-verified" class="segmented-btn" data-conf="verified" aria-pressed="false">Verified Only</button>
+            </div>
+            <p class="micro-note">Solid fill = verified records; stipple = screening proxy.</p>
+          </div>
+
+          <div class="plume-control-block">
+            <span class="subcontrol-label">Depth Horizon</span>
+            <div class="segmented plume-seg-grid4" role="group" aria-label="Aquifer depth horizon">
+              <button type="button" id="btn-depth-ws" class="segmented-btn is-active" data-depth="WS" aria-pressed="true">Well Screen</button>
+              <button type="button" id="btn-depth-l1" class="segmented-btn" data-depth="L1" aria-pressed="false">Water Table</button>
+              <button type="button" id="btn-depth-l2" class="segmented-btn" data-depth="L2" aria-pressed="false">Mid L2</button>
+              <button type="button" id="btn-depth-l3" class="segmented-btn" data-depth="L3" aria-pressed="false">Deep L3</button>
+            </div>
+          </div>
+
+          <div class="plume-control-block">
+            <label class="subcontrol-label" for="select-valley-scenario">Scenario</label>
+            <select id="select-valley-scenario" class="select-full">
+              <option value="historical">1915–2026 Historical &amp; Today</option>
+              <option value="baseline_2036">2036 Status Quo</option>
+              <option value="mitigated_2036">2036 Mitigated</option>
+              <option value="dewatering">Downtown Dewatering Stress Test</option>
+            </select>
+          </div>
+
+          <div id="dewatering-gpm-wrap" class="plume-control-block is-hidden">
+            <span class="subcontrol-label">Downtown Dewatering Pump Rate</span>
+            <div class="segmented plume-seg-grid3" id="dewatering-gpm-group" role="group" aria-label="Dewatering pumping rate">
+              <button type="button" class="segmented-btn is-active" data-gpm="0" aria-pressed="true">0 GPM</button>
+              <button type="button" class="segmented-btn" data-gpm="150" aria-pressed="false">150 GPM</button>
+              <button type="button" class="segmented-btn" data-gpm="400" aria-pressed="false">400 GPM</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Verified Source Pins -->
+        <div class="rail-section">
+          <h2 class="rail-heading">Verified Source Pins</h2>
+
+          <label class="layer-row">
+            <input type="checkbox" id="toggle-verified-sources" checked>
+            <span class="swatch swatch-dot" style="background:#8c2d52;" aria-hidden="true"></span>
+            <span class="layer-label">WDEQ / EPA Source Sites</span>
+            <span class="layer-count num" id="count-verified-sources">—</span>
+          </label>
+
+          <div class="subcontrol">
+            <label class="subcontrol-label" for="filter-source-status">Regulatory status</label>
+            <select id="filter-source-status" class="select-full">
+              <option value="all">All</option>
+              <option value="active">Active / Open</option>
+              <option value="resolved">Closed / Resolved</option>
+            </select>
+          </div>
+
+          <label class="layer-row">
+            <input type="checkbox" id="toggle-sync-wells-year">
+            <span class="swatch swatch-dot swatch-slate" aria-hidden="true"></span>
+            <span class="layer-label">Sync wells to ≤ scrubbed year</span>
+          </label>
+        </div>
+
+        <!-- Section 3: Water Quality, Wells & Geology (Collapsible Groups) -->
+        <div class="rail-section">
+          <h2 class="rail-heading">Water Quality, Wells &amp; Geology</h2>
+
+          <details class="rail-details rail-group-details" id="group-wq-details">
+            <summary>Water Quality &amp; Streams</summary>
+            <div class="details-body">
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-wqp" checked>
+                <span class="swatch swatch-dot swatch-river" aria-hidden="true"></span>
+                <span class="layer-label">WQP Stations</span>
+                <span class="layer-count num" id="count-wqp">—</span>
+              </label>
+
+              <div class="subcontrol">
+                <label class="subcontrol-label" for="filter-wqp-param">Color / filter by parameter</label>
+                <select id="filter-wqp-param" class="select-full">
+                  <option value="all">All Stations</option>
+                  <option value="ecoli">E. coli</option>
+                  <option value="nitrate">Nitrate (as N)</option>
+                  <option value="phosphorus">Orthophosphate / P</option>
+                  <option value="arsenic">Arsenic</option>
+                  <option value="fluoride">Fluoride</option>
+                  <option value="conductance">Specific Conductance</option>
+                  <option value="alerts">Alerts Only</option>
+                </select>
+                <div id="wqp-scale-note" class="scale-note"></div>
+              </div>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-impaired" checked>
+                <span class="swatch swatch-line swatch-terracotta" aria-hidden="true"></span>
+                <span class="layer-label">Impaired Streams</span>
+                <span class="layer-count num" id="count-impaired">—</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-usgs-live" checked>
+                <span class="swatch swatch-diamond swatch-river" aria-hidden="true"></span>
+                <span class="layer-label">Live USGS Gauges</span>
+                <span class="layer-count num" id="count-usgs-live">—</span>
+              </label>
+              <div id="usgs-status-note" class="micro-note"></div>
+            </div>
+          </details>
+
+          <details class="rail-details rail-group-details" id="group-wells-details">
+            <summary>Wells &amp; Groundwater</summary>
+            <div class="details-body">
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-wells" checked>
+                <span class="swatch swatch-dot swatch-slate" aria-hidden="true"></span>
+                <span class="layer-label">WSEO Wells</span>
+                <span class="layer-count num" id="count-wells">—</span>
+              </label>
+
+              <div class="subcontrol subcontrol-grid">
+                <div>
+                  <label class="subcontrol-label" for="filter-well-use">Use</label>
+                  <select id="filter-well-use" class="select-full">
+                    <option value="all">All Uses</option>
+                    <option value="domestic">Domestic</option>
+                    <option value="monitoring">Monitoring</option>
+                    <option value="stock_irrigation">Stock / Irrigation</option>
+                    <option value="municipal">Municipal / Public</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="subcontrol-label" for="filter-well-depth">Depth</label>
+                  <select id="filter-well-depth" class="select-full">
+                    <option value="all">All Depths</option>
+                    <option value="shallow">Shallow (&lt;50 ft)</option>
+                    <option value="mid">50–150 ft</option>
+                    <option value="deep">Deep (&gt;150 ft)</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-gw-levels" checked>
+                <span class="swatch swatch-square swatch-moss" aria-hidden="true"></span>
+                <span class="layer-label">USGS GW Wells</span>
+                <span class="layer-count num" id="count-gw-levels">—</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-springs">
+                <span class="swatch swatch-ring swatch-moss" aria-hidden="true"></span>
+                <span class="layer-label">Springs</span>
+                <span class="layer-count num" id="count-springs">—</span>
+              </label>
+
+              <details class="rail-details" id="wells-summary-details">
+                <summary>Sub-area well depth medians</summary>
+                <div id="wells-summary-container" class="details-body">
+                  <p class="micro-note">Loading summary…</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details class="rail-details rail-group-details" id="group-geology-details">
+            <summary>Geology &amp; Hazards</summary>
+            <div class="details-body">
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-geol-unified">
+                <span class="swatch swatch-poly swatch-geol-unified" aria-hidden="true"></span>
+                <span class="layer-label">Seamless 1:24k Geology</span>
+                <span class="layer-count num" id="count-geol-unified">z9–15</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-faults">
+                <span class="swatch swatch-dashed swatch-amber" aria-hidden="true"></span>
+                <span class="layer-label">Faults</span>
+                <span class="layer-count num" id="count-faults">—</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-landslides">
+                <span class="swatch swatch-poly swatch-terracotta-soft" aria-hidden="true"></span>
+                <span class="layer-label">Landslides</span>
+                <span class="layer-count num" id="count-landslides">—</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-aquifers">
+                <span class="swatch swatch-poly swatch-aquifer" aria-hidden="true"></span>
+                <span class="layer-label">Aquifers</span>
+                <span class="layer-count num" id="count-aquifers">—</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-ngmdb-24k">
+                <span class="swatch swatch-poly swatch-ngmdb-24k" aria-hidden="true"></span>
+                <span class="layer-label">USGS 1:24k Paper Quads</span>
+                <span class="layer-count num" id="count-ngmdb-24k">22</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-ngmdb-63k">
+                <span class="swatch swatch-poly swatch-ngmdb-63k" aria-hidden="true"></span>
+                <span class="layer-label">USGS 1:62.5k (I-2031)</span>
+                <span class="layer-count num" id="count-ngmdb-63k">I-2031</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-geol-detailed">
+                <span class="swatch swatch-poly swatch-geol-detailed" aria-hidden="true"></span>
+                <span class="layer-label">Detailed Vector (Legacy)</span>
+                <span class="layer-count num" id="count-geol-detailed">—</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-geol-surficial">
+                <span class="swatch swatch-poly swatch-geol-surficial" aria-hidden="true"></span>
+                <span class="layer-label">Surficial (1:100k)</span>
+                <span class="layer-count num" id="count-geol-surficial">—</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-geol-bedrock">
+                <span class="swatch swatch-poly swatch-geol-bedrock" aria-hidden="true"></span>
+                <span class="layer-label">Bedrock (1:500k)</span>
+                <span class="layer-count num" id="count-geol-bedrock">—</span>
+              </label>
+
+              <div class="slider-row">
+                <label for="slider-geol-opacity" class="subcontrol-label">Geology opacity</label>
+                <input type="range" id="slider-geol-opacity" min="0" max="100" step="1" value="55">
+                <span id="geol-opacity-val" class="num slider-val">55%</span>
+              </div>
+
+              <details class="rail-details" id="geol-legend-details">
+                <summary>Geology legend &amp; coverage</summary>
+                <div id="geol-legend-container" class="details-body">
+                  <p class="micro-note">Loading legend…</p>
+                </div>
+              </details>
+            </div>
+          </details>
+
+          <details id="flow-model-details" class="rail-details rail-group-details">
+            <summary>Custom Particle Drop</summary>
+            <div class="details-body">
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-flow-streamlines">
+                <span class="swatch swatch-flow-stream" aria-hidden="true"></span>
+                <span class="layer-label">Animated Groundwater Flow</span>
+                <span class="layer-count num" id="count-flow-streamlines">Off</span>
+              </label>
+
+              <label class="layer-row">
+                <input type="checkbox" id="toggle-flow-plume">
+                <span class="swatch swatch-dot swatch-terracotta" aria-hidden="true"></span>
+                <span class="layer-label">Particle Drop Simulator</span>
+                <span class="layer-count num" id="count-flow-plume">Off</span>
+              </label>
+
+              <div id="flow-plume-controls" class="flow-panel">
+                <div class="flow-field">
+                  <div class="flow-field-head">
+                    <label class="subcontrol-label" for="select-flow-scenario">Release scenario</label>
+                    <button type="button" id="btn-flow-drop" class="btn-action btn-action-sm flow-drop-btn" aria-pressed="false">Drop on Map</button>
+                  </div>
+                  <select id="select-flow-scenario" class="select-full">
+                    <option value="wilson_septic">Wilson Residential Septic (4 ft)</option>
+                    <option value="tvwsd_uic">Teton Village Class V UIC (20 ft)</option>
+                    <option value="hoback_septic">Hoback Junction Septic (4 ft)</option>
+                    <option value="pub_place">Pub Place / S. Hwy 89 (4 ft)</option>
+                    <option value="mogul_benzene">Mogul / N. Cache St. (Benzene)</option>
+                    <option value="jac_pfas">JAC Airport PFAS (4 ft)</option>
+                    <option value="custom">Custom (Click Map to Drop)</option>
+                  </select>
+                </div>
+
+                <div class="flow-grid-2">
+                  <div>
+                    <label class="subcontrol-label" for="select-flow-contaminant">Contaminant</label>
+                    <select id="select-flow-contaminant" class="select-full">
+                      <option value="nitrate">Nitrate (NO₃-N)</option>
+                      <option value="ecoli">E. coli / Pathogens</option>
+                      <option value="phosphorus">Phosphorus (PO₄-P)</option>
+                      <option value="benzene">Benzene / Hydrocarbons</option>
+                      <option value="pfas">PFAS (PFOA/PFOS)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="subcontrol-label" for="select-flow-level">Release level</label>
+                    <select id="select-flow-level" class="select-full">
+                      <option value="surface_4ft">Surface / Leachfield (4 ft)</option>
+                      <option value="water_table">Water Table (top of aquifer)</option>
+                      <option value="deep_custom">Deep Injection / Screen</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="flow-depth-wrap" class="flow-depth-row is-hidden">
+                  <label class="subcontrol-label" for="input-flow-depth">Injection / screen depth</label>
+                  <div class="flow-depth-input-wrap">
+                    <input type="number" id="input-flow-depth" class="flow-depth-input num" min="4" max="500" step="1" value="20">
+                    <span class="flow-depth-unit">ft bgs</span>
+                  </div>
+                </div>
+
+                <div id="flow-timeline-slot" class="flow-timeline-slot"></div>
+
+                <div id="flow-readout" class="flow-readout">
+                  <p class="micro-note">Enable the particle simulator or click <strong>Drop on Map</strong> to screen downgradient transport.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Section 4: Basemap -->
+        <div class="rail-section rail-section-last">
+          <h2 class="rail-heading">Basemap</h2>
+          <label class="layer-row" style="margin-bottom:8px;">
+            <input type="checkbox" id="toggle-geology-quick">
+            <span class="swatch swatch-poly swatch-geol-unified" aria-hidden="true"></span>
+            <span class="layer-label">Show Geology Overlay</span>
+          </label>
+          <div class="basemap-group" role="radiogroup" aria-label="Basemap style">
+            <button type="button" class="basemap-btn is-active" data-basemap="light" aria-pressed="true">Light</button>
+            <button type="button" class="basemap-btn" data-basemap="usgs" aria-pressed="false">USGS Topo</button>
+            <button type="button" class="basemap-btn" data-basemap="terrain" aria-pressed="false">Terrain</button>
+            <button type="button" class="basemap-btn" data-basemap="satellite" aria-pressed="false">Satellite</button>
+          </div>
+          <p class="micro-note rail-foot">
+            Hover or tap any plume for live concentrations; click any source pin, well, gauge, or rock unit for full records.
+          </p>
+        </div>
+      </aside>
+
+      <div id="map-stage" class="map-stage">
+        <div id="map" class="map-canvas" aria-label="Teton County interactive water map"></div>
+
+        <!-- Top-Right Action Controls (Transect tools strictly hidden < 760px) -->
+        <div class="valley-transect-tools" role="toolbar" aria-label="Map &amp; transect tools">
+          <button type="button" id="btn-toggle-geology" class="btn-map-tool" aria-pressed="false" title="Show or hide geology &amp; fault overlays">Geology: Off</button>
+          <button type="button" id="btn-draw-transect" class="btn-map-tool valley-transect-btn" aria-pressed="false">Draw Transect</button>
+          <button type="button" id="btn-open-presets" class="btn-map-tool valley-transect-btn">Presets ▾</button>
+          <button type="button" id="btn-open-3d-modal" class="btn-map-tool">3D Wells</button>
+        </div>
+
+        <!-- Cursor / Tap Concentration Readout Pill -->
+        <div id="plume-cursor-pill" class="plume-cursor-pill is-hidden num" role="status" aria-live="polite"></div>
+
+        <!-- Bottom 112-Year Time Scrubber Pill -->
+        <div id="valley-scrubber" class="valley-scrubber" role="region" aria-label="112-year groundwater timeline">
+          <div class="valley-scrubber-top">
+            <button type="button" id="btn-scrubber-play" class="scrubber-play-btn" aria-label="Play 112-year timeline" aria-pressed="false">▶</button>
+            <span id="valley-year-label" class="valley-year-label num">2026 Today</span>
+            <input type="range" id="valley-year-slider" class="valley-year-slider" min="1915" max="2026" step="1" value="2026" aria-label="Simulation year">
+            <div class="valley-year-chips" id="valley-year-chips" role="group" aria-label="Quick year jumps">
+              <button type="button" class="year-chip" data-year="1915">1915</button>
+              <button type="button" class="year-chip" data-year="1959">1959</button>
+              <button type="button" class="year-chip" data-year="1979">1979</button>
+              <button type="button" class="year-chip" data-year="1996">1996</button>
+              <button type="button" class="year-chip is-active" data-year="2026">2026</button>
+            </div>
+          </div>
+          <div id="valley-year-stats" class="valley-year-stats num">Loading 112-year groundwater stats…</div>
+        </div>
+
+        <div id="map-toast" class="map-toast is-hidden" role="status" aria-live="polite"></div>
+        <div id="transect-modal" class="transect-modal is-hidden" role="dialog" aria-label="Valley cross-section transect"></div>
+
+        <!-- Lazy-loaded Three.js 3D Subsurface Viewer Modal -->
+        <div id="subsurface-3d-modal" class="s3d-modal is-hidden" role="dialog" aria-modal="true" aria-label="3D Subsurface Well Viewer">
+          <div class="s3d-modal-card">
+            <div class="s3d-modal-head">
+              <div>
+                <h2 class="s3d-modal-title">3D Subsurface Well &amp; Terrain Viewer</h2>
+                <p class="s3d-modal-sub num">Vertical datum: NAVD88 ft · 5,847 WSEO wells + 177 USGS GW sites + USGS 10m 3DEP DEM</p>
+              </div>
+              <button type="button" id="btn-close-3d-modal" class="btn-action btn-action-sm" aria-label="Close 3D subsurface viewer">Close ×</button>
+            </div>
+            <div id="subsurface-3d-root" class="s3d-modal-root">
+              <p class="micro-note">Loading 3D subsurface viewer…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside id="inspector" class="inspector is-hidden" aria-label="Feature inspector">
+        <div class="inspector-handle mobile-only" aria-hidden="true"></div>
+        <div class="inspector-header">
+          <div class="inspector-header-meta">
+            <span id="inspector-kind" class="inspector-kind"></span>
+            <h2 id="inspector-title" class="inspector-title"></h2>
+          </div>
+          <button type="button" id="btn-close-inspector" class="btn-text" aria-label="Close inspector">Close</button>
+        </div>
+        <div id="inspector-body" class="inspector-body"></div>
+      </aside>
+    </section>
+
+    <!-- 3. POSTS VIEW -->
+    <section id="view-posts" class="view-doc is-hidden" aria-label="Short-form story posts and verified studies">
+      <div id="posts-root" class="briefing-container briefing-container-wide">
+        <p class="micro-note">Loading story posts…</p>
+      </div>
+    </section>
+
+    <!-- 4. WIKI VIEW -->
+    <section id="view-wiki" class="view-doc is-hidden" aria-label="Research Wiki and Public Records">
+      <div id="wiki-root" class="briefing-container briefing-container-wide">
+        <p class="micro-note">Loading research wiki…</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./vendor/leaflet.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
