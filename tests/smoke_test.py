@@ -744,12 +744,12 @@ class DataSchemaAndPrivacyTests(unittest.TestCase):
         self.assertEqual(t1_hdr, b"VPL1")
         self.assertNotEqual(t1_hdr[:2], b"\x1f\x8b")
 
-        # 2. Verify all 6 Tier 2 VPH1 histories & non-gzip raw bytes
+        # 2. Verify all 6 Tier 2 VPH2 histories & non-gzip raw bytes
         for name in ("nitrate", "pfas", "ammonia", "benzene", "pesticides", "ecoli"):
             p = DATA_DIR / "plumes" / f"hist_{name}.bin"
             self.assertTrue(p.is_file(), f"Missing Tier 2 binary: {p}")
             hdr = p.read_bytes()[:4]
-            self.assertEqual(hdr, b"VPH1", f"Bad magic in {p}: {hdr!r}")
+            self.assertEqual(hdr, b"VPH2", f"Bad magic in {p}: {hdr!r}")
             self.assertNotEqual(hdr[:2], b"\x1f\x8b", f"Unexpected gzip header in {p}")
 
         # Verify no .bin file under data/ is pre-gzipped
@@ -811,123 +811,214 @@ class DataSchemaAndPrivacyTests(unittest.TestCase):
 
     def test_valley_112yr_timeline_invariants_and_ui_defaults(self) -> None:
         # 1. Decode Tier 1 VPL1 header & TOC (48 chunks = 6 contam x 4 horizons x 2 tracks)
+        #    Confirm full-res 360x480 8-bit VPL1 integrity & exact E. coli 2026 wellfield peak
         t1_raw = (DATA_DIR / "valley_plumes_2026_init.bin").read_bytes()
+        self.assertEqual(len(t1_raw), 452_230, "Tier 1 VPL1 must remain byte-identical (452,230 B)")
         t1_hdr = struct.unpack_from("<4sHHHHBBBBddddIIIIII8s", t1_raw, 0)
         self.assertEqual(t1_hdr[0], b"VPL1")
         t1_nx, t1_ny, t1_nc, t1_nh, t1_nt = t1_hdr[3], t1_hdr[4], t1_hdr[5], t1_hdr[6], t1_hdr[7]
         self.assertEqual((t1_nx, t1_ny, t1_nc, t1_nh, t1_nt), (360, 480, 6, 4, 2))
+        t1_contam_off = t1_hdr[16]
         t1_toc_off = t1_hdr[17]
-        t1_chunks: dict[tuple[int, int, int], tuple[bytes, int]] = {}
-        idx = 0
+        t1_total_runs = 0
         for cid in range(6):
+            cid_runs = 0
             for h in range(4):
                 for tr in range(2):
-                    off, length, n_runs = struct.unpack_from("<III", t1_raw, t1_toc_off + idx * 12)
-                    chunk = t1_raw[off : off + length] if n_runs > 0 else b""
-                    t1_chunks[(cid, h, tr)] = (chunk, n_runs)
-                    idx += 1
+                    idx = (cid * 4 + h) * 2 + tr
+                    _, _, n_runs = struct.unpack_from("<III", t1_raw, t1_toc_off + idx * 12)
+                    cid_runs += n_runs
+            self.assertGreater(cid_runs, 0, f"Tier 1 VPL1 has zero runs for cid={cid}")
+            t1_total_runs += cid_runs
+        self.assertGreater(t1_total_runs, 10_000)
 
-        # 2. Verify all 6 VPH1 headers (132 steps std / 134 benzene, t_fork_idx=112),
-        #    year range 1915..2026 + 2027..2036 A/B, strict zeros, VPL1==VPH1 step 111, and RAM budget
+        # Verify VPL1 full-res 2026 E. coli Town Wellfield (row=221, col=163, L1 verified) >= 800 CFU
+        _, t1_e_cmin, t1_e_cmax, _, _, _ = struct.unpack_from("<12sfffff", t1_raw, t1_contam_off + 5 * 32)
+        t1_e_ti = (5 * 4 + 0) * 2 + 0
+        t1_e_off, _, t1_e_runs = struct.unpack_from("<III", t1_raw, t1_toc_off + t1_e_ti * 12)
+        t1_target_pix = 221 * t1_nx + 163
+        t1_wf_q = 0
+        pos_t1 = t1_e_off
+        for _ in range(t1_e_runs):
+            st_p = t1_raw[pos_t1] | (t1_raw[pos_t1 + 1] << 8) | (t1_raw[pos_t1 + 2] << 16)
+            rlen_t1 = t1_raw[pos_t1 + 3]
+            pos_t1 += 4
+            if st_p <= t1_target_pix < st_p + rlen_t1:
+                t1_wf_q = t1_raw[pos_t1 + (t1_target_pix - st_p)]
+                break
+            pos_t1 += rlen_t1
+        t1_wf_cfu = (
+            0.0
+            if t1_wf_q == 0
+            else 10.0 ** (math.log10(t1_e_cmin) + (t1_wf_q - 1.0) / 254.0 * (math.log10(t1_e_cmax) - math.log10(t1_e_cmin)))
+        )
+        self.assertGreaterEqual(t1_wf_cfu, 800.0, f"VPL1 2026 Town Wellfield E. coli too low: {t1_wf_cfu:.1f}")
+
+        # 2. Verify all 6 VPH2 headers (79 steps std / 81 benzene, t_fork_idx=59, 180x240, 4-bit anchored),
+        #    strict historical zeros, 2025 vs 2026 E. coli causality, size targets (< 4.5 MB raw, < 2.0 MB gz),
+        #    and tablet RAM budget
+        expected_hist_years = sorted(
+            set(range(1915, 1976, 5))
+            | set(range(1976, 1995, 2))
+            | {1918, 1919, 1945, 1946, 1978, 1979, 1995}
+            | set(range(1996, 2027))
+        )
+        self.assertEqual(len(expected_hist_years), 59)
+
+        def _popcount4(m: int) -> int:
+            return ((m >> 0) & 1) + ((m >> 1) & 1) + ((m >> 2) & 1) + ((m >> 3) & 1)
+
+        def _hrank(h: int, h_mask: int) -> int:
+            return _popcount4(h_mask & ((1 << h) - 1))
+
         contam_names = ("nitrate", "pfas", "ammonia", "benzene", "pesticides", "ecoli")
-        total_vph1_raw = 0
+        total_vph2_raw = 0
+        total_vph2_gz = 0
         for cid, name in enumerate(contam_names):
             raw = (DATA_DIR / "plumes" / f"hist_{name}.bin").read_bytes()
-            total_vph1_raw += len(raw)
-            hdr = struct.unpack_from("<4sHBBBBHHHHHffffIII32s", raw, 0)
-            magic, ver, h_cid, n_h, n_tr, _, n_steps, t_fork, nx, ny = hdr[:10]
-            steps_meta_off, toc_off, payload_off = hdr[15], hdr[16], hdr[17]
-            expected_steps = 134 if name == "benzene" else 132
-            self.assertEqual(magic, b"VPH1")
-            self.assertEqual(ver, 1)
+            total_vph2_raw += len(raw)
+            total_vph2_gz += len(gzip.compress(raw, compresslevel=6))
+
+            hdr = struct.unpack_from("<4sHHHHHHHHHBB2sffffIII16s10s", raw, 0)
+            (
+                magic,
+                ver,
+                h_cid,
+                n_h,
+                n_tr,
+                q_bits,
+                n_steps,
+                t_fork,
+                nx,
+                ny,
+                q_adv_bin,
+                q_mcl_bin,
+                _,
+                c_min,
+                c_max,
+                c_adv,
+                c_mcl,
+                steps_meta_off,
+                toc_off,
+                payload_off,
+                u4_to_u8_bytes,
+                _,
+            ) = hdr
+
+            expected_steps = 81 if name == "benzene" else 79
+            self.assertEqual(magic, b"VPH2")
+            self.assertEqual(ver, 2)
             self.assertEqual(h_cid, cid)
-            self.assertEqual((n_h, n_tr, nx, ny), (4, 2, 360, 480))
+            self.assertEqual((n_h, n_tr, q_bits, nx, ny), (4, 2, 4, 180, 240))
+            self.assertEqual((q_adv_bin, q_mcl_bin), (6, 11))
             self.assertEqual(n_steps, expected_steps, f"{name}: expected {expected_steps} steps, got {n_steps}")
-            self.assertEqual(t_fork, 112, f"{name}: expected t_fork_idx=112, got {t_fork}")
+            self.assertEqual(t_fork, 59, f"{name}: expected t_fork_idx=59, got {t_fork}")
             self.assertGreater(payload_off, toc_off)
 
-            # Verify steps_meta years & scenario tags: 0..111 = 1915..2026 (0), 112..121 = 2027..2036 A (1), 122..131 = B (2)
+            # Verify anchored 4-bit -> 8-bit LUT preserves exact advisory & MCL contours
+            lmin_c = math.log10(c_min)
+            lspan_c = math.log10(c_max) - lmin_c
+            q_adv_u8 = int(round(1.0 + 254.0 * (math.log10(c_adv) - lmin_c) / lspan_c))
+            q_mcl_u8 = int(round(1.0 + 254.0 * (math.log10(c_mcl) - lmin_c) / lspan_c))
+            u4_to_u8 = list(u4_to_u8_bytes)
+            self.assertEqual(u4_to_u8[0], 0)
+            self.assertLess(u4_to_u8[5], q_adv_u8)
+            self.assertGreaterEqual(u4_to_u8[6], q_adv_u8)
+            self.assertLess(u4_to_u8[10], q_mcl_u8)
+            self.assertGreaterEqual(u4_to_u8[11], q_mcl_u8)
+
+            # Verify steps_meta years, scenario tags, h_mask, and toc_base_idx
+            step_rows: list[tuple[int, int, int, int]] = []
+            running_toc = 0
             for s in range(n_steps):
-                yr, qtr, tag, _ = struct.unpack_from("<fBBH", raw, steps_meta_off + s * 8)
+                yr_f, qtr, tag, h_mask, _, t_base = struct.unpack_from("<fBBBBI", raw, steps_meta_off + s * 12)
+                yr_i = int(round(yr_f))
                 self.assertEqual(qtr, 4)
-                if s < 112:
-                    self.assertEqual(int(round(yr)), 1915 + s)
+                self.assertEqual(t_base, running_toc)
+                if s < 59:
+                    self.assertEqual(yr_i, expected_hist_years[s])
                     self.assertEqual(tag, 0)
-                elif s < 122:
-                    self.assertEqual(int(round(yr)), 2027 + (s - 112))
+                    expected_mask = 0b1001 if yr_i < 1996 else 0b1111
+                    self.assertEqual(h_mask, expected_mask)
+                elif s < 69:
+                    self.assertEqual(yr_i, 2027 + (s - 59))
                     self.assertEqual(tag, 1)
-                elif s < 132:
-                    self.assertEqual(int(round(yr)), 2027 + (s - 122))
+                    self.assertEqual(h_mask, 0b1111)
+                elif s < 79:
+                    self.assertEqual(yr_i, 2027 + (s - 69))
                     self.assertEqual(tag, 2)
-                elif s == 132:
-                    self.assertEqual(int(round(yr)), 2026)
+                    self.assertEqual(h_mask, 0b1111)
+                elif s == 79:
+                    self.assertEqual(yr_i, 2026)
                     self.assertEqual(tag, 3)
+                    self.assertEqual(h_mask, 0b1111)
                 else:
-                    self.assertEqual(int(round(yr)), 2026)
+                    self.assertEqual(yr_i, 2026)
                     self.assertEqual(tag, 4)
+                    self.assertEqual(h_mask, 0b1111)
+                step_rows.append((yr_i, tag, h_mask, t_base))
+                running_toc += _popcount4(h_mask) * n_tr
 
-            # Strict historical zero guards: PFAS 1915-1978 (slots 0..63), Pesticides 1915-1945 (slots 0..30)
+            # Strict historical zero guards: PFAS 1915-1978, Pesticides 1915-1945, E. coli Ver 1915-1918
             if name == "pfas":
-                for s in range(64):
-                    for h in range(4):
-                        for tr in range(2):
-                            t_i = (s * 4 + h) * 2 + tr
-                            _, length, n_runs = struct.unpack_from("<III", raw, toc_off + t_i * 12)
-                            self.assertEqual((length, n_runs), (0, 0), f"PFAS slot {s} (yr {1915+s}) must be strictly 0")
+                for yr_i, tag, h_mask, t_base in step_rows:
+                    if tag == 0 and yr_i <= 1978:
+                        for p_i in range(_popcount4(h_mask) * n_tr):
+                            _, length, n_runs = struct.unpack_from("<III", raw, toc_off + (t_base + p_i) * 12)
+                            self.assertEqual((length, n_runs), (0, 0), f"PFAS yr {yr_i} must be strictly 0")
             if name == "pesticides":
-                for s in range(31):
-                    for h in range(4):
-                        for tr in range(2):
-                            t_i = (s * 4 + h) * 2 + tr
-                            _, length, n_runs = struct.unpack_from("<III", raw, toc_off + t_i * 12)
-                            self.assertEqual((length, n_runs), (0, 0), f"Pesticides slot {s} (yr {1915+s}) must be strictly 0")
+                for yr_i, tag, h_mask, t_base in step_rows:
+                    if tag == 0 and yr_i <= 1945:
+                        for p_i in range(_popcount4(h_mask) * n_tr):
+                            _, length, n_runs = struct.unpack_from("<III", raw, toc_off + (t_base + p_i) * 12)
+                            self.assertEqual((length, n_runs), (0, 0), f"Pesticides yr {yr_i} must be strictly 0")
             if name == "ecoli":
-                # Pre-1919 Verified E. coli (slots 0..3, tr=0) strictly 0.0 (pre-sewer / pre-303d)
-                for s in range(4):
-                    for h in range(4):
-                        t_i = (s * 4 + h) * 2 + 0
-                        _, length, n_runs = struct.unpack_from("<III", raw, toc_off + t_i * 12)
-                        self.assertEqual((length, n_runs), (0, 0), f"E. coli verified slot {s} (yr {1915+s}) must be strictly 0")
+                for yr_i, tag, h_mask, t_base in step_rows:
+                    if tag == 0 and yr_i <= 1918:
+                        for h_bit in range(4):
+                            if h_mask & (1 << h_bit):
+                                t_i = t_base + _hrank(h_bit, h_mask) * n_tr + 0
+                                _, length, n_runs = struct.unpack_from("<III", raw, toc_off + t_i * 12)
+                                self.assertEqual((length, n_runs), (0, 0), f"E. coli verified yr {yr_i} must be strictly 0")
 
-                # Decode Town Wellfield (row=221, col=163) L1 verified E. coli in 2025 (slot 110) vs 2026 (slot 111)
-                c_min_e, c_max_e = hdr[11], hdr[12]
-                lmin_e, lmax_e = math.log10(c_min_e), math.log10(c_max_e)
-                target_pix = 221 * nx + 163
+                # Decode Town Wellfield coarse cell (221//2=110, 163//2=81) L1 verified E. coli in 2025 vs 2026
+                target_pix_c = (221 // 2) * nx + (163 // 2)
 
-                def _decode_ecoli_pix(slot_i: int) -> float:
-                    t_i = (slot_i * 4 + 0) * 2 + 0
+                def _decode_ecoli_vph2_pix(want_yr: int) -> float:
+                    row = next(r for r in step_rows if r[0] == want_yr and r[1] == 0)
+                    _, _, h_mask_e, t_base_e = row
+                    t_i = t_base_e + _hrank(0, h_mask_e) * n_tr + 0
                     off_e, _, n_runs_e = struct.unpack_from("<III", raw, toc_off + t_i * 12)
                     pos_e = off_e
                     for _ in range(n_runs_e):
-                        st_p = raw[pos_e] | (raw[pos_e + 1] << 8) | (raw[pos_e + 2] << 16)
-                        rlen_e = raw[pos_e + 3]
-                        pos_e += 4
-                        if st_p <= target_pix < st_p + rlen_e:
-                            q_val = raw[pos_e + (target_pix - st_p)]
-                            return 0.0 if q_val == 0 else 10.0 ** (lmin_e + (q_val - 1.0) / 254.0 * (lmax_e - lmin_e))
-                        pos_e += rlen_e
+                        st_p, rlen_e = struct.unpack_from("<HB", raw, pos_e)
+                        pos_e += 3
+                        n_bytes_e = (rlen_e + 1) >> 1
+                        if st_p <= target_pix_c < st_p + rlen_e:
+                            j = target_pix_c - st_p
+                            packed_b = raw[pos_e + (j >> 1)]
+                            nib = (packed_b & 0x0F) if (j & 1) == 0 else ((packed_b >> 4) & 0x0F)
+                            q_val = u4_to_u8[nib]
+                            return 0.0 if q_val == 0 else 10.0 ** (lmin_c + (q_val - 1.0) / 254.0 * lspan_c)
+                        pos_e += n_bytes_e
                     return 0.0
 
-                wf_2025 = _decode_ecoli_pix(110)
-                wf_2026 = _decode_ecoli_pix(111)
-                self.assertLess(wf_2025, 1.0, f"2025 Town Wellfield E. coli backward leak: {wf_2025:.3f} >= 1.0")
+                wf_2025 = _decode_ecoli_vph2_pix(2025)
+                wf_2026 = _decode_ecoli_vph2_pix(2026)
+                self.assertEqual(wf_2025, 0.0, f"2025 Town Wellfield E. coli backward leak: {wf_2025:.3f}")
                 self.assertGreaterEqual(wf_2026, 800.0, f"2026 Town Wellfield E. coli advisory too low: {wf_2026:.1f}")
 
-            # Verify VPL1 matches VPH1 step 111 (yr == 2026) byte-for-byte across all 4 horizons x 2 tracks
-            for h in range(4):
-                for tr in range(2):
-                    t_i = (111 * 4 + h) * 2 + tr
-                    off, length, n_runs = struct.unpack_from("<III", raw, toc_off + t_i * 12)
-                    vph_chunk = raw[off : off + length] if n_runs > 0 else b""
-                    vpl_chunk, vpl_runs = t1_chunks[(cid, h, tr)]
-                    self.assertEqual(n_runs, vpl_runs, f"Run count mismatch VPL1 vs VPH1[111] for {name} h={h} tr={tr}")
-                    self.assertEqual(vph_chunk, vpl_chunk, f"Payload mismatch VPL1 vs VPH1[111] for {name} h={h} tr={tr}")
-
-        # Tablet RAM budget assertion (< 35 MB total)
-        self.assertLess(total_vph1_raw + 4_000_000, 35_000_000)
+        # Compact VPH2 size & tablet RAM budget assertions (< 4.5 MB raw, < 2.0 MB gzip, < 12 MB tablet RAM)
+        self.assertLess(total_vph2_raw, 4_500_000, f"Total VPH2 raw {total_vph2_raw:,} >= 4.5 MB")
+        self.assertLess(total_vph2_gz, 2_000_000, f"Total VPH2 gzip {total_vph2_gz:,} >= 2.0 MB")
+        self.assertLess(total_vph2_raw + 4_000_000, 12_000_000)
 
         # 3. Verify 112-year summary JSON fields & backward compatibility
         summary = self._load_json("valley_30yr_summary.json")
+        self.assertEqual(summary.get("tier2_format"), "VPH2")
+        self.assertEqual(summary.get("tier2_n_steps_std"), 79)
+        self.assertEqual(summary.get("tier2_n_steps_bz"), 81)
+        self.assertEqual(summary.get("tier2_t_fork_idx"), 59)
         self.assertEqual(summary.get("timeline_start_year"), 1915)
         self.assertEqual(summary.get("timeline_end_year"), 2026)
         self.assertEqual(summary.get("projection_end_year"), 2036)
@@ -1106,8 +1197,8 @@ class ServerHttpSmokeTests(unittest.TestCase):
         # Verify nested /data/plumes/*.bin and Tier 1 binary serve cleanly
         for bin_path, expected_magic in (
             ("/data/valley_plumes_2026_init.bin", b"VPL1"),
-            ("/data/plumes/hist_nitrate.bin", b"VPH1"),
-            ("/data/plumes/hist_pfas.bin", b"VPH1"),
+            ("/data/plumes/hist_nitrate.bin", b"VPH2"),
+            ("/data/plumes/hist_pfas.bin", b"VPH2"),
         ):
             st_b, hdrs_b, body_b = self._get(bin_path, accept_gzip=True)
             self.assertEqual(st_b, 200, f"Unexpected status for {bin_path}")

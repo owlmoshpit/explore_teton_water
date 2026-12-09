@@ -29,15 +29,29 @@ Architecture (Carbon Approved 112-Year Contract):
 
 from __future__ import annotations
 
+import argparse
 import gc
 import gzip
 import json
 import math
 import struct
+import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+_SCRIPTS_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPTS_DIR)
+
+from build_compact_valley_plumes import (  # noqa: E402
+    VPH2_N_STEPS_BZ,
+    VPH2_N_STEPS_STD,
+    VPH2_T_2026_IDX,
+    VPH2_T_FORK_IDX,
+    write_tier2_vph2,
+)
 
 import numpy as np
 from pyproj import Transformer
@@ -2006,7 +2020,19 @@ def write_tier2_vph1(
 # ---------------------------------------------------------------------------
 # Main 112-Year Pipeline
 # ---------------------------------------------------------------------------
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(
+        description="112-Year Holistic Jackson Hole Valley 3D GPU Contaminant Transport Model"
+    )
+    parser.add_argument(
+        "--format",
+        choices=("vph2", "vph1"),
+        default="vph2",
+        help="Tier 2 plume history binary format: compact VPH2-L1WS (default) or legacy VPH1",
+    )
+    args = parser.parse_args(argv)
+    tier2_fmt = args.format.upper()
+
     t_wall0 = time.perf_counter()
     assert torch.cuda.is_available(), "CUDA GPU required!"
     device = torch.device("cuda:0")
@@ -3140,15 +3166,15 @@ def main() -> None:
     }
 
     # -----------------------------------------------------------------------
-    # PHASE 3: LOG10 UINT8 QUANTIZATION & EXACT BINARY EXPORT (VPL1 + 6x VPH1)
+    # PHASE 3: LOG10 QUANTIZATION & EXACT BINARY EXPORT (VPL1 + 6x VPH2/VPH1)
     # -----------------------------------------------------------------------
     t_exp0 = time.perf_counter()
-    print("\n--- Phase 3: Quantizing & Exporting VPL1 + 6x VPH1 (132/134 steps) ---")
+    print(f"\n--- Phase 3: Quantizing & Exporting VPL1 + 6x {tier2_fmt} ---")
     PLUMES_DIR.mkdir(parents=True, exist_ok=True)
 
     q_init_2026 = np.zeros((6, 4, 2, NY, NX), dtype=np.uint8)
-    binary_manifest: dict[str, Any] = {"tier1": None, "tier2": {}}
-    vph1_2026_checksums: dict[int, bytes] = {}
+    binary_manifest: dict[str, Any] = {"tier1": None, "tier2_format": tier2_fmt, "tier2": {}}
+    vph_2026_checksums: dict[int, bytes] = {}
 
     for cinfo in CONTAMINANTS:
         cid = cinfo["cid"]
@@ -3167,36 +3193,39 @@ def main() -> None:
                 q_hist[s, h, 0] = quantize_log10(cv, c_min, c_max, active)
                 q_hist[s, h, 1] = quantize_log10(ct, c_min, c_max, active)
 
-        # Tier 1 snapshot = exact step 111 (yr == 2026)
+        # Tier 1 snapshot = exact step 111 (yr == 2026), full-res 360x480 8-bit VPL1
         q_init_2026[cid] = q_hist[T_2026_IDX]
-        vph1_2026_checksums[cid] = q_hist[T_2026_IDX].tobytes()
+        vph_2026_checksums[cid] = q_hist[T_2026_IDX].tobytes()
 
         out_h = PLUMES_DIR / f"hist_{cinfo['id']}.bin"
-        meta_h = write_tier2_vph1(out_h, cinfo, q_hist)
+        if tier2_fmt == "VPH2":
+            meta_h = write_tier2_vph2(out_h, cinfo, q_hist)
+        else:
+            meta_h = write_tier2_vph1(out_h, cinfo, q_hist)
         binary_manifest["tier2"][cinfo["id"]] = meta_h
         print(
-            f"  Wrote {out_h.name:20s}: n_steps={meta_h['n_steps']} | "
+            f"  Wrote {out_h.name:20s} ({tier2_fmt}): n_steps={meta_h['n_steps']} | "
             f"raw={meta_h['raw_bytes']/1024:7.1f} KB ({meta_h['raw_bytes']/1024**2:.2f} MB) | "
             f"gzip={meta_h['gzip_bytes']/1024:7.1f} KB | runs={meta_h['total_runs']:,}"
         )
 
-    # Assert exact match between q_init_2026 and VPH1 step 111
+    # Assert exact match between q_init_2026 and full-res step 111
     for cid in range(6):
-        assert q_init_2026[cid].tobytes() == vph1_2026_checksums[cid]
+        assert q_init_2026[cid].tobytes() == vph_2026_checksums[cid]
 
     meta_t1 = write_tier1_vpl1(OUT_INIT_BIN, gmap, q_init_2026)
     binary_manifest["tier1"] = meta_t1
-    total_vph1_raw = sum(m["raw_bytes"] for m in binary_manifest["tier2"].values())
-    total_vph1_gz = sum(m["gzip_bytes"] for m in binary_manifest["tier2"].values())
-    est_tablet_ram = total_vph1_raw + 4_000_000
+    total_tier2_raw = sum(m["raw_bytes"] for m in binary_manifest["tier2"].values())
+    total_tier2_gz = sum(m["gzip_bytes"] for m in binary_manifest["tier2"].values())
+    est_tablet_ram = total_tier2_raw + 4_000_000
 
     print(
         f"  Wrote {OUT_INIT_BIN.name}: raw={meta_t1['raw_bytes']/1024:.1f} KB ({meta_t1['raw_bytes']/1024**2:.3f} MB) | "
         f"gzip={meta_t1['gzip_bytes']/1024:.1f} KB | runs={meta_t1['total_runs']:,}"
     )
     print(
-        f"  Total VPH1 raw={total_vph1_raw/1024**2:.2f} MB ({total_vph1_raw:,} B) | "
-        f"gzip={total_vph1_gz/1024**2:.2f} MB | tablet RAM est={est_tablet_ram/1024**2:.2f} MB (limit < 35.0 MB)"
+        f"  Total {tier2_fmt} raw={total_tier2_raw/1024**2:.2f} MB ({total_tier2_raw:,} B) | "
+        f"gzip={total_tier2_gz/1024**2:.2f} MB | tablet RAM est={est_tablet_ram/1024**2:.2f} MB (limit < 35.0 MB)"
     )
     assert meta_t1["raw_bytes"] < 1_500_000, f"Tier 1 raw size {meta_t1['raw_bytes']} exceeds 1.5 MB cap!"
     assert meta_t1["gzip_bytes"] < 550_000, f"Tier 1 gzip size {meta_t1['gzip_bytes']} exceeds 550 KB cap!"
@@ -3449,8 +3478,11 @@ def main() -> None:
         "zero_dilution_parity_all": zero_dilution_parity_all,
         "peak_vram_gib": round(peak_vram_gib, 3),
         "vram_budget_gib": 4.1,
-        "total_vph1_raw_bytes": total_vph1_raw,
-        "total_vph1_gzip_bytes": total_vph1_gz,
+        "tier2_format": tier2_fmt,
+        "total_vph2_raw_bytes": total_tier2_raw if tier2_fmt == "VPH2" else None,
+        "total_vph2_gzip_bytes": total_tier2_gz if tier2_fmt == "VPH2" else None,
+        "total_vph1_raw_bytes": total_tier2_raw if tier2_fmt == "VPH1" else None,
+        "total_vph1_gzip_bytes": total_tier2_gz if tier2_fmt == "VPH1" else None,
         "estimated_tablet_ram_bytes": est_tablet_ram,
         "tablet_ram_limit_bytes": 35_000_000,
         "seam_checks": seam_checks,
@@ -3459,14 +3491,20 @@ def main() -> None:
     export_stats = {
         "tier1_raw_bytes": meta_t1["raw_bytes"],
         "tier1_gzip_bytes": meta_t1["gzip_bytes"],
-        "tier2_total_raw_bytes": total_vph1_raw,
-        "tier2_total_gzip_bytes": total_vph1_gz,
+        "tier2_format": tier2_fmt,
+        "tier2_total_raw_bytes": total_tier2_raw,
+        "tier2_total_gzip_bytes": total_tier2_gz,
         "estimated_tablet_ram_bytes": est_tablet_ram,
     }
 
     summary = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "model_id": "valley_112yr_holistic_gpu_v2",
+        "tier2_format": tier2_fmt,
+        "tier2_n_steps_std": VPH2_N_STEPS_STD if tier2_fmt == "VPH2" else N_STEPS_STD,
+        "tier2_n_steps_bz": VPH2_N_STEPS_BZ if tier2_fmt == "VPH2" else N_STEPS_BZ,
+        "tier2_t_fork_idx": VPH2_T_FORK_IDX if tier2_fmt == "VPH2" else T_FORK_IDX,
+        "tier2_t_2026_idx": VPH2_T_2026_IDX if tier2_fmt == "VPH2" else T_2026_IDX,
         "timeline_start_year": START_YEAR,
         "timeline_end_year": END_YEAR,
         "projection_end_year": PROJ_END_YEAR,

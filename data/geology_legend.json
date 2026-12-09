@@ -1,0 +1,2099 @@
+{
+  "generated_at": "2026-12-08T01:36:36Z",
+  "coverage_note": "Multi-scale geologic coverage across the study bbox [-111.06, 43.25, -110.50, 43.68] (west of -111.00°W is the narrow Idaho sliver across Teton Pass): (1) USGS NGMDB 1:24,000 scanned geologic quad tiles cover all 22 quads across the valley including Teton Pass (GQ-793), Munger Mountain (GQ-705), Rendezvous Peak (GQ-980), Jackson (LMS-9), Teton Village (LMS-2), and Camp Davis (GQ-1160); (2) Clickable 1:24,000 vector geology covers the 7 official WSGS Love Map Series (LMS) quads (Jackson LMS-9, Teton Village LMS-2, Cache Creek LMS-1, Gros Ventre Jct LMS-4, Moose LMS-3, Blue Miner Lake LMS-6, and Shadow Mountain LMS-7), and clickable 1:62,500 vector geology (NPS GRI / USGS I-2031, Love, Reed & Christiansen, 1992) seamlessly fills Wilson NW, NE Teton Pass, Rendezvous Peak, and Grand Teton National Park outside the 1:24k footprint with zero overlap; SW Teton Pass (GQ-793), Munger Mountain (GQ-705), and Camp Davis (GQ-1160) remain analog-only at 1:24k (visible via the NGMDB 1:24k sheet layer, with clickable vectors from 1:100k Surficial + 1:500k Bedrock); (3) Seamless 1:100,000 WSGS surficial geology (OFR-2021-3 West Jackson Lake, OFR-2022-4 East Jackson Lake, and OFR-2016-6 Jackson), 1:500,000 WSGS bedrock geology, Groundwater Atlas aquifers, multi-source faults (WSGS Teton Fault LiDAR + WSGS Hazards + USGS QFaults + 500k/100k faults), and WSGS 1:24k landslides cover the full Wyoming study region.",
+  "wilson_fall_creek_summary": "Wilson & Fall Creek corridor (43.34°–43.54°N, -110.98°–-110.76°W) sits at the structural junction of the Teton normal fault system, the Sevier-Laramide Jackson/Cache Creek thrust belt, and the Snake River / Fish Creek alluvial valley. Dominant bedrock units by area: Qa (Alluvium and colluvium) (31.8%), Qg (Glacial deposits) (16.8%), Ka (Aspen Shale) (14.1%), MD (Madison Limestone or Group, and Darby Formation) (6.8%), PIPMa (Phosphoria, Wells, and Amsden Formations) (6.0%), Kbr (Bear River Formation) (5.3%). Dominant 1:100k surficial units (seamless WSGS OFR-2016-6 south of 43.50°N + OFR-2021-3 north of 43.50°N): ta (Terrace deposits and alluvium) (10.8%), g (Glacial deposits) (10.3%), rRs (Residuum and bedrock outcrops) (7.7%), at (Alluvium and terrace deposits) (7.4%), Rcrs (Bedrock outcrops and colluvium) (7.3%), l (Landslide deposits) (5.1%). Primary mapped hydrogeologic units: Quaternary unconsolidated-deposit aquifer (56.1%), Aspen confining unit (14.1%), Madison and Darby aquifers (6.8%), Phosphoria, Wells, and Amsden aquifers (6.0%). The corridor contains 210 mapped WSGS landslide polygons (concentrated along Teton Pass, Phillips Ridge, and Fall Creek slopes) and 185 mapped fault/scarp features.",
+  "bedrock": [
+    {
+      "symbol": "Qls",
+      "unit_name": "Landslide deposits",
+      "unit_age": "Cenozoic · Pleistocene Holocene",
+      "color_hex": "#D6B59C",
+      "count": 107
+    },
+    {
+      "symbol": "MD",
+      "unit_name": "Madison Limestone or Group, and Darby Formation, or Madison Group, and Three Forks and Jefferson Formations",
+      "unit_age": "Paleozoic · Devonian-Late Carboniferous Mississippian-Early(?) Mississippian-Middle(?) Mississippian-Late",
+      "color_hex": "#8CA5B5",
+      "count": 66
+    },
+    {
+      "symbol": "Qg",
+      "unit_name": "Glacial deposits",
+      "unit_age": "Cenozoic · Pleistocene Holocene",
+      "color_hex": "#D4DAC7",
+      "count": 61
+    },
+    {
+      "symbol": "PIPMa",
+      "unit_name": "Phosphoria, Wells, and Amsden Formations (TB), Phosphoria Formation and related rocks, Quadrant Sandstone, and Amsden Formation (Y), or Phosphoria Formation and related rocks, Tensleep Sandstone, and Amsden Formation (N)",
+      "unit_age": "Paleozoic · Carboniferous Mississippian-Late Pennsylvanian(?) Permian",
+      "color_hex": "#8FA6B8",
+      "count": 46
+    },
+    {
+      "symbol": "OЄ",
+      "unit_name": "Bighorn Dolomite, Gallatin Limestone, and Gros Ventre Formation (TB); Bighorn Dolomite, Snowy Range Formation, Pilgrim Limestone, Park Shale, Meagher Limestone, Wolsey Shale, and Flathead Sandstone (Y); Bighorn Dolomite, Gallatin Limestone, Gros Ventre Formation, and Flathead Sandstone (N), Whitewood Dolomite, and Winnipeg and Deadwood Formations (NE)",
+      "unit_age": "Paleozoic · Cambrian Ordovician",
+      "color_hex": "#7D95A8",
+      "count": 45
+    },
+    {
+      "symbol": "Ka",
+      "unit_name": "Aspen Shale",
+      "unit_age": "Mesozoic · Cretaceous-Early",
+      "color_hex": "#A8B59B",
+      "count": 42
+    },
+    {
+      "symbol": "Tte",
+      "unit_name": "Teewinot Formation",
+      "unit_age": "Cenozoic · Miocene",
+      "color_hex": "#DFC99B",
+      "count": 40
+    },
+    {
+      "symbol": "Qa",
+      "unit_name": "Alluvium and colluvium",
+      "unit_age": "Cenozoic · Pleistocene Holocene",
+      "color_hex": "#E5DFC8",
+      "count": 37
+    },
+    {
+      "symbol": "JTrnd",
+      "unit_name": "Nugget Sandstone (TB), Ankareh Formation, Thaynes Limestone, Woodside Shale, and Dinwoody Formation (TB), or Nugget Sandstone, and Chugwater and Dinwoody Formations (N)",
+      "unit_age": "Mesozoic · Triassic-Early Triassic-Middle(?) Triassic-Late(?) Triassic(?) Jurassic(?)",
+      "color_hex": "#C5937B",
+      "count": 32
+    },
+    {
+      "symbol": "Jst",
+      "unit_name": "Stump Formation, Preuss Sandstone or Redbeds, and Twin Creek Limestone",
+      "unit_age": "Mesozoic · Jurassic-Middle Jurassic-Late",
+      "color_hex": "#C8A992",
+      "count": 32
+    },
+    {
+      "symbol": "PM",
+      "unit_name": "Tensleep Sandstone and Amsden Formation",
+      "unit_age": "Paleozoic · Carboniferous Mississippian-Late Pennsylvanian(?) Permian",
+      "color_hex": "#9FB3C0",
+      "count": 25
+    },
+    {
+      "symbol": "Kg",
+      "unit_name": "Gannett Group - Includes Smoot Formation, Draney Limestone, Bechler Conglomerate, Peterson Limestone, and Ephraim Conglomerate",
+      "unit_age": "Mesozoic · Cretaceous-Early",
+      "color_hex": "#B5BC9E",
+      "count": 24
+    },
+    {
+      "symbol": "Pp",
+      "unit_name": "Phosphoria Formation and related rocks",
+      "unit_age": "Paleozoic · Permian",
+      "color_hex": "#95A8B5",
+      "count": 23
+    },
+    {
+      "symbol": "Kbr",
+      "unit_name": "Bear River Formation",
+      "unit_age": "Mesozoic · Cretaceous-Early",
+      "color_hex": "#9AA98E",
+      "count": 18
+    },
+    {
+      "symbol": "Th",
+      "unit_name": "Hoback Formation",
+      "unit_age": "Cenozoic · Paleocene",
+      "color_hex": "#CBB286",
+      "count": 15
+    },
+    {
+      "symbol": "Kmt",
+      "unit_name": "Mowry and Thermopolis Shales",
+      "unit_age": "Mesozoic · Cretaceous-Early",
+      "color_hex": "#8F9F8A",
+      "count": 12
+    },
+    {
+      "symbol": "Kf",
+      "unit_name": "Frontier Formation",
+      "unit_age": "Mesozoic · Cretaceous-Late",
+      "color_hex": "#B8BE98",
+      "count": 10
+    },
+    {
+      "symbol": "QTc",
+      "unit_name": "Conglomerate (fn 1)",
+      "unit_age": "Pliocene–Pleistocene",
+      "color_hex": "#D5C5A3",
+      "count": 10
+    },
+    {
+      "symbol": "KJg",
+      "unit_name": "Cloverly, Morrison, Sundance, and Gypsum Spring Formations",
+      "unit_age": "Mesozoic · Jurassic-Middle Jurassic-Late(?) Cretaceous-Early",
+      "color_hex": "#B2BFA8",
+      "count": 9
+    },
+    {
+      "symbol": "Tcd",
+      "unit_name": "Camp Davis Formation",
+      "unit_age": "Cenozoic · Miocene",
+      "color_hex": "#D6BA8A",
+      "count": 8
+    },
+    {
+      "symbol": "Tii",
+      "unit_name": "Intrusive and extrusive igneous rocks",
+      "unit_age": "Cenozoic · Miocene Pliocene",
+      "color_hex": "#B6918B",
+      "count": 8
+    },
+    {
+      "symbol": "Trcd",
+      "unit_name": "Chugwater and Dinwoody Formations",
+      "unit_age": "Mesozoic · Triassic-Early Triassic-Middle(?) Triassic-Late",
+      "color_hex": "#BC8774",
+      "count": 8
+    },
+    {
+      "symbol": "Tsi",
+      "unit_name": "Shooting Iron Formation",
+      "unit_age": "Cenozoic · Pliocene",
+      "color_hex": "#D9C39E",
+      "count": 7
+    },
+    {
+      "symbol": "Qt",
+      "unit_name": "Gravel, pediment, and fan deposits",
+      "unit_age": "Cenozoic · Pleistocene Holocene",
+      "color_hex": "#DDD3B4",
+      "count": 6
+    },
+    {
+      "symbol": "Thr",
+      "unit_name": "Huckleberry Ridge Tuff of Yellowstone Group",
+      "unit_age": "Cenozoic · Pliocene",
+      "color_hex": "#CCA49B",
+      "count": 6
+    },
+    {
+      "symbol": "Tr",
+      "unit_name": "Red conglomerate on top of Hoback and Wyoming Ranges",
+      "unit_age": "Cenozoic · Miocene",
+      "color_hex": "#C99A7E",
+      "count": 6
+    },
+    {
+      "symbol": "Wg",
+      "unit_name": "Granitic rocks of 2,600-Ma age group",
+      "unit_age": "Archean-Late",
+      "color_hex": "#AC9BA0",
+      "count": 6
+    },
+    {
+      "symbol": "JTrn",
+      "unit_name": "Nugget Sandstone",
+      "unit_age": "Mesozoic · Triassic(?) Jurassic(?)",
+      "color_hex": "#D19E82",
+      "count": 5
+    },
+    {
+      "symbol": "WVsv",
+      "unit_name": "Metasedimentary and metavolcanic rocks",
+      "unit_age": "Archean-Middle Archean-Late",
+      "color_hex": "#8A848E",
+      "count": 5
+    },
+    {
+      "symbol": "Wgn",
+      "unit_name": "Granite gneiss",
+      "unit_age": "Archean-Late",
+      "color_hex": "#9F9398",
+      "count": 5
+    },
+    {
+      "symbol": "Kb",
+      "unit_name": "Bacon Ridge Sandstone",
+      "unit_age": "Mesozoic · Cretaceous-Late",
+      "color_hex": "#C0C3A0",
+      "count": 4
+    },
+    {
+      "symbol": "TKp",
+      "unit_name": "Pinyon Conglomerate",
+      "unit_age": "Mesozoic Cenozoic · Paleocene",
+      "color_hex": "#C4AE84",
+      "count": 3
+    },
+    {
+      "symbol": "Wmu",
+      "unit_name": "Metasedimentary and metavolcanic rocks - metamorphosed mafic and ultramafic rocks",
+      "unit_age": "Archean-Late",
+      "color_hex": "#7A7A84",
+      "count": 3
+    },
+    {
+      "symbol": "H2O",
+      "unit_name": "Water",
+      "unit_age": "None",
+      "color_hex": "#B7CEDB",
+      "count": 2
+    },
+    {
+      "symbol": "Jsg",
+      "unit_name": "Sundance and Gypsum Spring Formations",
+      "unit_age": "Mesozoic · Jurassic-Middle Jurassic-Late",
+      "color_hex": "#CEB39A",
+      "count": 2
+    },
+    {
+      "symbol": "KJ",
+      "unit_name": "Cloverly and Morrison Formations (N, S) or Cloverly Formation (Hartville uplift), or Inyan Kara Group (Black Hills), and Morrison Formation (NE)",
+      "unit_age": "Mesozoic · Jurassic-Late Cretaceous-Early",
+      "color_hex": "#AAB89E",
+      "count": 2
+    },
+    {
+      "symbol": "Ksb",
+      "unit_name": "Sohare Formation and Bacon Ridge Sandstone",
+      "unit_age": "Mesozoic · Cretaceous-Late",
+      "color_hex": "#BCC0A2",
+      "count": 2
+    },
+    {
+      "symbol": "Kso",
+      "unit_name": "Sohare Formation",
+      "unit_age": "Mesozoic · Cretaceous-Late",
+      "color_hex": "#B5BA9C",
+      "count": 2
+    },
+    {
+      "symbol": "JTr",
+      "unit_name": "Sundance and Gypsum Spring Formations, and Nugget Sandstone",
+      "unit_age": "Mesozoic · Triassic(?) Jurassic(?) Jurassic-Early(?) Jurassic-Middle(?) Jurassic-Late",
+      "color_hex": "#CCA088",
+      "count": 1
+    },
+    {
+      "symbol": "Kc",
+      "unit_name": "Cody Shale",
+      "unit_age": "Mesozoic · Cretaceous-Late (78-83 Ma)",
+      "color_hex": "#9DA695",
+      "count": 1
+    },
+    {
+      "symbol": "Kmv",
+      "unit_name": "Mesaverde Formation (N) or Mesaverde Group (S)",
+      "unit_age": "Mesozoic · Cretaceous-Late",
+      "color_hex": "#A8B59B",
+      "count": 1
+    }
+  ],
+  "surficial": [
+    {
+      "map_unit": "l",
+      "name": "Landslide deposits",
+      "age": "Quaternary",
+      "color_hex": "#CFA58E",
+      "count": 417
+    },
+    {
+      "map_unit": "Rcs",
+      "name": "Bedrock outcrops and colluvium with minor components of slopewash",
+      "age": "Precambrian",
+      "color_hex": "#CFC4AE",
+      "count": 79
+    },
+    {
+      "map_unit": "rRs",
+      "name": "Residuum and bedrock outcrops with minor components of slopewash",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 71
+    },
+    {
+      "map_unit": "Rsc",
+      "name": "Bedrock outcrops and slopewash with minor components of colluvium",
+      "age": "Paleozoic",
+      "color_hex": "#CFC4AE",
+      "count": 68
+    },
+    {
+      "map_unit": "gp",
+      "name": "Glacial till of the Pinedale glaciation, undivided",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 47
+    },
+    {
+      "map_unit": "gbl",
+      "name": "Glacial till of the Bull Lake glaciation",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 43
+    },
+    {
+      "map_unit": "Rrs",
+      "name": "Bedrock outcrops and residuum with minor components of slopewash",
+      "age": "Paleozoic",
+      "color_hex": "#CFC4AE",
+      "count": 42
+    },
+    {
+      "map_unit": "Rsr",
+      "name": "Bedrock outcrops and slopewash with minor components of residuum",
+      "age": "Cenozoic",
+      "color_hex": "#CFC4AE",
+      "count": 29
+    },
+    {
+      "map_unit": "gc",
+      "name": "Glacial deposits and colluvium",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 26
+    },
+    {
+      "map_unit": "rsR",
+      "name": "Residuum and slopewash",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 22
+    },
+    {
+      "map_unit": "fsa",
+      "name": "Alluvial fan and slopewash deposits",
+      "age": "Holocene–Quaternary",
+      "color_hex": "#E8E1C5",
+      "count": 21
+    },
+    {
+      "map_unit": "g",
+      "name": "Glacial deposits",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 21
+    },
+    {
+      "map_unit": "a",
+      "name": "Alluvium",
+      "age": "Holocene",
+      "color_hex": "#E8E1C5",
+      "count": 20
+    },
+    {
+      "map_unit": "at",
+      "name": "Alluvium and terrace deposits",
+      "age": "Holocene–Quaternary",
+      "color_hex": "#E8E1C5",
+      "count": 20
+    },
+    {
+      "map_unit": "t",
+      "name": "Terrace deposits",
+      "age": "Quaternary",
+      "color_hex": "#DFCFA8",
+      "count": 17
+    },
+    {
+      "map_unit": "fs",
+      "name": "Alluvial fan and slopewash deposits",
+      "age": "Quaternary",
+      "color_hex": "#E2D7B5",
+      "count": 12
+    },
+    {
+      "map_unit": "Rcrs",
+      "name": "Bedrock outcrops and colluvium",
+      "age": "Pre-Quaternary bedrock / Quaternary cover",
+      "color_hex": "#CFC4AE",
+      "count": 11
+    },
+    {
+      "map_unit": "Rcsr",
+      "name": "Bedrock outcrops and colluvium",
+      "age": "Pre-Quaternary bedrock / Quaternary cover",
+      "color_hex": "#CFC4AE",
+      "count": 9
+    },
+    {
+      "map_unit": "f",
+      "name": "Alluvial fan deposits",
+      "age": "Quaternary",
+      "color_hex": "#E2D7B5",
+      "count": 9
+    },
+    {
+      "map_unit": "obl",
+      "name": "Glacial outwash deposits from the Bull Lake glaciation",
+      "age": "Pleistocene",
+      "color_hex": "#DFCFA8",
+      "count": 9
+    },
+    {
+      "map_unit": "cRs",
+      "name": "Colluvium and bedrock outcrops with minor components of slopewash",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 7
+    },
+    {
+      "map_unit": "ta",
+      "name": "Terrace deposits and active alluvium",
+      "age": "Quaternary",
+      "color_hex": "#E8E1C5",
+      "count": 7
+    },
+    {
+      "map_unit": "water",
+      "name": "Water",
+      "age": "Holocene",
+      "color_hex": "#B7CEDB",
+      "count": 7
+    },
+    {
+      "map_unit": "afs",
+      "name": "Alluvium and alluvial fan deposits",
+      "age": "Holocene–Quaternary",
+      "color_hex": "#E8E1C5",
+      "count": 6
+    },
+    {
+      "map_unit": "csR",
+      "name": "Colluvium and slopewash with minor bedrock outcrops",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 6
+    },
+    {
+      "map_unit": "fdsa",
+      "name": "Dissected alluvial fan deposits",
+      "age": "Pleistocene",
+      "color_hex": "#E8E1C5",
+      "count": 6
+    },
+    {
+      "map_unit": "td",
+      "name": "Dissected terrace deposits",
+      "age": "Pleistocene",
+      "color_hex": "#DFCFA8",
+      "count": 6
+    },
+    {
+      "map_unit": "top2",
+      "name": "Terrace deposits composed of glacial outwash from stage 2 of the Pinedale glaciation",
+      "age": "Pleistocene",
+      "color_hex": "#DFCFA8",
+      "count": 6
+    },
+    {
+      "map_unit": "top3",
+      "name": "Terrace deposits composed of glacial outwash from stage 3 of the Pinedale glaciation",
+      "age": "Pleistocene",
+      "color_hex": "#DFCFA8",
+      "count": 6
+    },
+    {
+      "map_unit": "Rrcs",
+      "name": "Bedrock outcrops and residuum",
+      "age": "Pre-Quaternary bedrock / Quaternary cover",
+      "color_hex": "#CFC4AE",
+      "count": 5
+    },
+    {
+      "map_unit": "Rrsc",
+      "name": "Bedrock outcrops and residuum",
+      "age": "Pre-Quaternary bedrock / Quaternary cover",
+      "color_hex": "#CFC4AE",
+      "count": 5
+    },
+    {
+      "map_unit": "Rcr",
+      "name": "Bedrock outcrops and colluvium",
+      "age": "Pre-Quaternary bedrock / Quaternary cover",
+      "color_hex": "#CFC4AE",
+      "count": 4
+    },
+    {
+      "map_unit": "Rscr",
+      "name": "Bedrock outcrops and slopewash",
+      "age": "Pre-Quaternary bedrock / Quaternary cover",
+      "color_hex": "#CFC4AE",
+      "count": 4
+    },
+    {
+      "map_unit": "erR",
+      "name": "Eolian deposits and residuum with minor bedrock outcrops",
+      "age": "Quaternary",
+      "color_hex": "#C7BEA8",
+      "count": 4
+    },
+    {
+      "map_unit": "gGr",
+      "name": "Glacial deposits and glaciated bedrock outcrops",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 4
+    },
+    {
+      "map_unit": "top",
+      "name": "Terrace deposits composed of glacial outwash from the Pinedale glaciation, undivided",
+      "age": "Pleistocene",
+      "color_hex": "#DFCFA8",
+      "count": 4
+    },
+    {
+      "map_unit": "Ggsc",
+      "name": "Glaciated bedrock outcrops and glacial deposits",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 3
+    },
+    {
+      "map_unit": "rR",
+      "name": "Residuum and bedrock outcrops",
+      "age": "Quaternary",
+      "color_hex": "#C7BEA8",
+      "count": 3
+    },
+    {
+      "map_unit": "rcR",
+      "name": "Residuum and colluvium",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 3
+    },
+    {
+      "map_unit": "tda",
+      "name": "Dissected terrace deposits",
+      "age": "Pleistocene",
+      "color_hex": "#E8E1C5",
+      "count": 3
+    },
+    {
+      "map_unit": "Rrc",
+      "name": "Bedrock outcrops and residuum",
+      "age": "Pre-Quaternary bedrock / Quaternary cover",
+      "color_hex": "#CFC4AE",
+      "count": 2
+    },
+    {
+      "map_unit": "fa",
+      "name": "Alluvial fan deposits and active alluvium",
+      "age": "Quaternary",
+      "color_hex": "#E8E1C5",
+      "count": 2
+    },
+    {
+      "map_unit": "fc",
+      "name": "Alluvial fan and colluvium deposits",
+      "age": "Quaternary",
+      "color_hex": "#E2D7B5",
+      "count": 2
+    },
+    {
+      "map_unit": "ge",
+      "name": "Glacial deposits and eolian deposits",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 2
+    },
+    {
+      "map_unit": "grG",
+      "name": "Glacial deposits and residuum",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 2
+    },
+    {
+      "map_unit": "grR",
+      "name": "Glacial deposits and residuum",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 2
+    },
+    {
+      "map_unit": "rRsc",
+      "name": "Residuum and bedrock outcrops",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 2
+    },
+    {
+      "map_unit": "rcRs",
+      "name": "Residuum and colluvium",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 2
+    },
+    {
+      "map_unit": "tobl",
+      "name": "Terrace deposits composed of glacial outwash from the Bull Lake glaciation",
+      "age": "Pleistocene",
+      "color_hex": "#DFCFA8",
+      "count": 2
+    },
+    {
+      "map_unit": "Ggrc",
+      "name": "Glaciated bedrock outcrops and glacial deposits",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 1
+    },
+    {
+      "map_unit": "b",
+      "name": "Bench deposit",
+      "age": "Quaternary",
+      "color_hex": "#D2CDC2",
+      "count": 1
+    },
+    {
+      "map_unit": "csr",
+      "name": "Colluvium and slopewash",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 1
+    },
+    {
+      "map_unit": "gG",
+      "name": "Glacial deposits and glaciated bedrock outcrops",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 1
+    },
+    {
+      "map_unit": "gh",
+      "name": "Glacial till of post-Pinedale age",
+      "age": "Holocene",
+      "color_hex": "#CBD5BE",
+      "count": 1
+    },
+    {
+      "map_unit": "qrR",
+      "name": "Periglacial deposits and residuum",
+      "age": "Pleistocene",
+      "color_hex": "#CBD5BE",
+      "count": 1
+    },
+    {
+      "map_unit": "rRcs",
+      "name": "Residuum and bedrock outcrops",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 1
+    },
+    {
+      "map_unit": "rRe",
+      "name": "Residuum and bedrock outcrops",
+      "age": "Quaternary",
+      "color_hex": "#C7BEA8",
+      "count": 1
+    },
+    {
+      "map_unit": "rRse",
+      "name": "Residuum and bedrock outcrops",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 1
+    },
+    {
+      "map_unit": "rsa",
+      "name": "Residuum and slopewash",
+      "age": "Quaternary",
+      "color_hex": "#E8E1C5",
+      "count": 1
+    },
+    {
+      "map_unit": "rsc",
+      "name": "Residuum and slopewash with minor components of colluvium",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 1
+    },
+    {
+      "map_unit": "srR",
+      "name": "Slopewash and residuum",
+      "age": "Quaternary",
+      "color_hex": "#CFC4AE",
+      "count": 1
+    }
+  ],
+  "aquifers": [
+    {
+      "hs_unit": "Aspen confining unit",
+      "unit_age": "Lower Cretaceous",
+      "rocktype1": "mudstone",
+      "color_hex": "#B8B2A6",
+      "count": 1
+    },
+    {
+      "hs_unit": "Bear River aquifer",
+      "unit_age": "Lower Cretaceous",
+      "rocktype1": "shale",
+      "color_hex": "#B4ACA0",
+      "count": 1
+    },
+    {
+      "hs_unit": "Bighorn and Flathead aquifers, and Gallatin and Gros Ventre aquifers and confining units",
+      "unit_age": "Middle Cambrian-Upper Ordovician",
+      "rocktype1": "limestone",
+      "color_hex": "#8BA8BC",
+      "count": 1
+    },
+    {
+      "hs_unit": "Camp Davis aquifer",
+      "unit_age": "Miocene",
+      "rocktype1": "conglomerate",
+      "color_hex": "#CBB38E",
+      "count": 1
+    },
+    {
+      "hs_unit": "Chugwater and Dinwoody aquifers and confining units",
+      "unit_age": "Lower Triassic-Upper Triassic",
+      "rocktype1": "mudstone",
+      "color_hex": "#B4ACA0",
+      "count": 1
+    },
+    {
+      "hs_unit": "Cloverly and Sundance aquifers, and Morrison and Gypsum Spring confining units",
+      "unit_age": "Middle Jurassic-Lower Cretaceous",
+      "rocktype1": "fine-grained mixed clastic",
+      "color_hex": "#C9BE9F",
+      "count": 1
+    },
+    {
+      "hs_unit": "Cloverly aquifer and Morrison confining unit",
+      "unit_age": "Upper Jurassic-Lower Cretaceous",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Cody confining unit",
+      "unit_age": "Late Cretaceous",
+      "rocktype1": "shale",
+      "color_hex": "#B8B2A6",
+      "count": 1
+    },
+    {
+      "hs_unit": "Frontier aquifer",
+      "unit_age": "Upper Cretaceous",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Gannett aquifer and confining unit",
+      "unit_age": "Lower Cretaceous",
+      "rocktype1": "mudstone",
+      "color_hex": "#B4ACA0",
+      "count": 1
+    },
+    {
+      "hs_unit": "H2O",
+      "unit_age": "",
+      "rocktype1": "water",
+      "color_hex": "#B7CEDB",
+      "count": 1
+    },
+    {
+      "hs_unit": "Hoback aquifer",
+      "unit_age": "Paleocene",
+      "rocktype1": "medium-grained mixed clastic",
+      "color_hex": "#C9BE9F",
+      "count": 1
+    },
+    {
+      "hs_unit": "Madison and Darby aquifers",
+      "unit_age": "Upper Devonian-Upper Mississippian",
+      "rocktype1": "limestone",
+      "color_hex": "#8BA8BC",
+      "count": 1
+    },
+    {
+      "hs_unit": "Mesaverde aquifer",
+      "unit_age": "Upper Cretaceous",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Mowry and Thermopolis confining units",
+      "unit_age": "Lower Cretaceous",
+      "rocktype1": "shale",
+      "color_hex": "#B8B2A6",
+      "count": 1
+    },
+    {
+      "hs_unit": "Nugget aquifer",
+      "unit_age": "Jurassic(?) and Triassic(?)",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Nugget aquifer, and Chugwater and Dinwoody aquifers and confining units",
+      "unit_age": "Lower Triassic to Jurassic(?) and Triassic(?)",
+      "rocktype1": "siltstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Phosphoria aquifer",
+      "unit_age": "Permian",
+      "rocktype1": "shale",
+      "color_hex": "#B4ACA0",
+      "count": 1
+    },
+    {
+      "hs_unit": "Phosphoria, Wells, and Amsden aquifers",
+      "unit_age": "Upper Mississippian-Permian",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Precambrian basal confining unit",
+      "unit_age": "Middle Archean-Late Archaen",
+      "rocktype1": "metasedimentary rock",
+      "color_hex": "#9C949A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Quaternary unconsolidated-deposit aquifer",
+      "unit_age": "Pleistocene-Holocene",
+      "rocktype1": "alluvium",
+      "color_hex": "#B8D2C6",
+      "count": 1
+    },
+    {
+      "hs_unit": "Sundance aquifer and Gypsum Spring confining unit",
+      "unit_age": "Middle Jurassic-Upper Jurassic",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Sundance aquifer, Gypsum Spring confining unit, and Chugwater aquifer and confining unit",
+      "unit_age": "Jurassic(?) and Triassic(?) to Upper Jurassic",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Teewinot aquifer",
+      "unit_age": "Miocene",
+      "rocktype1": "mixed clastic/carbonate",
+      "color_hex": "#C9BE9F",
+      "count": 1
+    },
+    {
+      "hs_unit": "Tensleep and Amsden aquifers",
+      "unit_age": "Upper Mississippian-Permian",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "Twin Creek aquifer, and undefined Stump and Preuss",
+      "unit_age": "Middle Jurassic-Upper Jurassic",
+      "rocktype1": "fine-grained mixed clastic",
+      "color_hex": "#C9BE9F",
+      "count": 1
+    },
+    {
+      "hs_unit": "undefined Bacon Ridge",
+      "unit_age": "Upper Cretaceous",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "undefined Pinyon",
+      "unit_age": "Upper Cretaceous-Paleocene",
+      "rocktype1": "conglomerate",
+      "color_hex": "#CBB38E",
+      "count": 1
+    },
+    {
+      "hs_unit": "undefined Pleistocene or Pliocene conglomerate",
+      "unit_age": "Miocene-Pleistocene",
+      "rocktype1": "conglomerate",
+      "color_hex": "#CBB38E",
+      "count": 1
+    },
+    {
+      "hs_unit": "undefined Red Conglomerate",
+      "unit_age": "Miocene",
+      "rocktype1": "conglomerate",
+      "color_hex": "#CBB38E",
+      "count": 1
+    },
+    {
+      "hs_unit": "undefined Shooting Iron",
+      "unit_age": "Pliocene",
+      "rocktype1": "fine-grained mixed clastic",
+      "color_hex": "#C9BE9F",
+      "count": 1
+    },
+    {
+      "hs_unit": "undefined Sohare",
+      "unit_age": "Upper Cretaceous",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "undefined Sohare and Bacon Ridge",
+      "unit_age": "Upper Cretaceous",
+      "rocktype1": "sandstone",
+      "color_hex": "#D6C29A",
+      "count": 1
+    },
+    {
+      "hs_unit": "undefined Tertiary volcanic units",
+      "unit_age": "Pliocene",
+      "rocktype1": "rhyolite",
+      "color_hex": "#C6A49C",
+      "count": 1
+    }
+  ],
+  "faults": [
+    {
+      "fault_class": "teton_scarp",
+      "label": "Teton Fault LiDAR Scarps (WSGS)",
+      "color_hex": "#9E3B33",
+      "count": 200
+    },
+    {
+      "fault_class": "paleoseismic_site",
+      "label": "Paleoseismic Trench Sites (WSGS)",
+      "color_hex": "#7A2822",
+      "count": 2
+    },
+    {
+      "fault_class": "usgs_qfault",
+      "label": "Quaternary Faults (USGS QFaults)",
+      "color_hex": "#B85C38",
+      "count": 258
+    },
+    {
+      "fault_class": "quaternary_fault",
+      "label": "Quaternary Faults (WSGS Hazards)",
+      "color_hex": "#C47A4B",
+      "count": 71
+    },
+    {
+      "fault_class": "surficial_100k_fault",
+      "label": "Surficial Map Faults (WSGS 1:100k)",
+      "color_hex": "#8E5A3C",
+      "count": 30
+    },
+    {
+      "fault_class": "bedrock_fault",
+      "label": "Bedrock & Thrust Faults (WSGS 1:500k)",
+      "color_hex": "#6E655E",
+      "count": 320
+    }
+  ],
+  "detailed": [
+    {
+      "symbol": "Qg2",
+      "unit_name": "Deposits related to glaciation 2 - drift and outwash deposits",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#D4DAC7",
+      "count": 244
+    },
+    {
+      "symbol": "Qt",
+      "unit_name": "Talus and related deposits",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#CFC4AE",
+      "count": 181
+    },
+    {
+      "symbol": "Mm",
+      "unit_name": "Madison Limestone",
+      "unit_age": "Mississippian",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#8CA5B5",
+      "count": 175
+    },
+    {
+      "symbol": "Ql",
+      "unit_name": "Loess",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#E4D9BE",
+      "count": 171
+    },
+    {
+      "symbol": "Tte",
+      "unit_name": "Teewinot Formation",
+      "unit_age": "Upper Miocene",
+      "scale": "1:24,000",
+      "color_hex": "#DFC99B",
+      "count": 162
+    },
+    {
+      "symbol": "Qc",
+      "unit_name": "Colluvium",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#CFC4AE",
+      "count": 159
+    },
+    {
+      "symbol": "Pp",
+      "unit_name": "Phosphoria Formation",
+      "unit_age": "Permian",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#95A8B5",
+      "count": 118
+    },
+    {
+      "symbol": "Dd",
+      "unit_name": "Darby Formation",
+      "unit_age": "Upper Devonian",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#8CA5B5",
+      "count": 105
+    },
+    {
+      "symbol": "Ob",
+      "unit_name": "Bighorn Dolomite",
+      "unit_age": "Upper and Middle Ordovician",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#7D95A8",
+      "count": 90
+    },
+    {
+      "symbol": "Mad",
+      "unit_name": "Darwin Sandstone Member (Amsden Formation)",
+      "unit_age": "Mississippian",
+      "scale": "1:24,000",
+      "color_hex": "#8CA5B5",
+      "count": 86
+    },
+    {
+      "symbol": "Mb",
+      "unit_name": "Madison Limestone, Bull Ridge Member",
+      "unit_age": "Mississippian",
+      "scale": "1:24,000",
+      "color_hex": "#8CA5B5",
+      "count": 81
+    },
+    {
+      "symbol": "IPt",
+      "unit_name": "Tensleep Sandstone",
+      "unit_age": "Pennsylvanian",
+      "scale": "1:24,000",
+      "color_hex": "#9FB3C0",
+      "count": 62
+    },
+    {
+      "symbol": "Qls",
+      "unit_name": "Landslide debris",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#D6B59C",
+      "count": 62
+    },
+    {
+      "symbol": "Water",
+      "unit_name": "Water",
+      "unit_age": "Holocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#B7CEDB",
+      "count": 61
+    },
+    {
+      "symbol": "Qbog",
+      "unit_name": "Outwash gravel (glaciation 3 / Bull Lake)",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#DDD3B4",
+      "count": 52
+    },
+    {
+      "symbol": "Trd",
+      "unit_name": "Dinwoody Formation",
+      "unit_age": "Lower Triassic",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#C5937B",
+      "count": 52
+    },
+    {
+      "symbol": "Qf",
+      "unit_name": "Alluvial-fan deposits",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#DDD3B4",
+      "count": 47
+    },
+    {
+      "symbol": "Qs",
+      "unit_name": "Swamp deposits",
+      "unit_age": "Holocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#BFD0C8",
+      "count": 46
+    },
+    {
+      "symbol": "IPMa",
+      "unit_name": "Amsden Formation",
+      "unit_age": "Pennsylvanian and Mississippian",
+      "scale": "1:24,000",
+      "color_hex": "#9FB3C0",
+      "count": 36
+    },
+    {
+      "symbol": "Cgg",
+      "unit_name": "Gallatin Limestone and Gros Ventre Formation, Park Shale Member",
+      "unit_age": "Upper and Middle Cambrian",
+      "scale": "1:62,500",
+      "color_hex": "#758EA1",
+      "count": 32
+    },
+    {
+      "symbol": "Qg4",
+      "unit_name": "Deposits related to glaciation 4 - drift",
+      "unit_age": "Pleistocene",
+      "scale": "1:62,500",
+      "color_hex": "#D4DAC7",
+      "count": 31
+    },
+    {
+      "symbol": "Cg",
+      "unit_name": "Gallatin Limestone",
+      "unit_age": "Upper Cambrian",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#758EA1",
+      "count": 28
+    },
+    {
+      "symbol": "Ice",
+      "unit_name": "Glaciers and perennial snowfields",
+      "unit_age": "Holocene",
+      "scale": "1:62,500",
+      "color_hex": "#D8E4EA",
+      "count": 28
+    },
+    {
+      "symbol": "Trc",
+      "unit_name": "Chugwater Formation",
+      "unit_age": "Triassic",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#BC8774",
+      "count": 27
+    },
+    {
+      "symbol": "Cgf",
+      "unit_name": "Gros Ventre Formation, Wolsey Shale Member and Flathead Sandstone",
+      "unit_age": "Middle Cambrian",
+      "scale": "1:62,500",
+      "color_hex": "#758EA1",
+      "count": 25
+    },
+    {
+      "symbol": "JTrn",
+      "unit_name": "Nugget Sandstone",
+      "unit_age": "Jurassic? and Triassic?",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#D19E82",
+      "count": 25
+    },
+    {
+      "symbol": "Ka",
+      "unit_name": "Aspen Shale",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#A8B59B",
+      "count": 25
+    },
+    {
+      "symbol": "Cdc",
+      "unit_name": "Gros Ventre Formation, Park Shale and Death Canyon Limestone Members",
+      "unit_age": "Middle Cambrian",
+      "scale": "1:24,000",
+      "color_hex": "#758EA1",
+      "count": 24
+    },
+    {
+      "symbol": "Tg",
+      "unit_name": "Gray basalt and basaltic andesite flows",
+      "unit_age": "Tertiary (Miocene–Pliocene)",
+      "scale": "1:24,000",
+      "color_hex": "#B6918B",
+      "count": 24
+    },
+    {
+      "symbol": "Wgm",
+      "unit_name": "Layered gneiss and migmatite",
+      "unit_age": "Late Archean",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#9F9398",
+      "count": 24
+    },
+    {
+      "symbol": "Qfp",
+      "unit_name": "Flood-plain deposits",
+      "unit_age": "Holocene",
+      "scale": "1:24,000",
+      "color_hex": "#E5DFC8",
+      "count": 22
+    },
+    {
+      "symbol": "IPMta",
+      "unit_name": "Tensleep Sandstone and Amsden Formation, undivided",
+      "unit_age": "Pennsylvanian and Mississippian",
+      "scale": "1:24,000",
+      "color_hex": "#9FB3C0",
+      "count": 21
+    },
+    {
+      "symbol": "Kmr",
+      "unit_name": "Mowry Shale",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#8F9F8A",
+      "count": 21
+    },
+    {
+      "symbol": "Qg3",
+      "unit_name": "Deposits related to glaciation 3 - drift",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#D4DAC7",
+      "count": 21
+    },
+    {
+      "symbol": "Qtf",
+      "unit_name": "Talus and talus-fan deposits",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#CFC4AE",
+      "count": 21
+    },
+    {
+      "symbol": "Cf",
+      "unit_name": "Flathead Sandstone",
+      "unit_age": "Middle Cambrian",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#758EA1",
+      "count": 20
+    },
+    {
+      "symbol": "Cgv",
+      "unit_name": "Gros Ventre Formation",
+      "unit_age": "Upper and Middle Cambrian",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#758EA1",
+      "count": 19
+    },
+    {
+      "symbol": "KJm",
+      "unit_name": "Cloverly and Morrison Formations, undivided",
+      "unit_age": "Lower Cretaceous and Upper Jurassic",
+      "scale": "1:24,000",
+      "color_hex": "#AAB89E",
+      "count": 19
+    },
+    {
+      "symbol": "Tsi",
+      "unit_name": "Shooting Iron Formation",
+      "unit_age": "Pliocene",
+      "scale": "1:24,000",
+      "color_hex": "#D9C39E",
+      "count": 19
+    },
+    {
+      "symbol": "Ta",
+      "unit_name": "Andesite",
+      "unit_age": "Tertiary",
+      "scale": "1:24,000",
+      "color_hex": "#B6918B",
+      "count": 18
+    },
+    {
+      "symbol": "Cgl",
+      "unit_name": "Gallatin Limestone",
+      "unit_age": "Upper Cambrian",
+      "scale": "1:24,000",
+      "color_hex": "#758EA1",
+      "count": 17
+    },
+    {
+      "symbol": "Jgs",
+      "unit_name": "Gypsum Spring Formation",
+      "unit_age": "Middle Jurassic",
+      "scale": "1:24,000",
+      "color_hex": "#CEB39A",
+      "count": 17
+    },
+    {
+      "symbol": "Qlb",
+      "unit_name": "Loess and boulders",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#E4D9BE",
+      "count": 17
+    },
+    {
+      "symbol": "Qta",
+      "unit_name": "Talus deposits",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#CFC4AE",
+      "count": 17
+    },
+    {
+      "symbol": "Jls",
+      "unit_name": "Lower Sundance Formation",
+      "unit_age": "Jurassic",
+      "scale": "1:24,000",
+      "color_hex": "#CEB39A",
+      "count": 16
+    },
+    {
+      "symbol": "Qa",
+      "unit_name": "Alluvium, gravel, and sand, and flood plain deposits",
+      "unit_age": "Holocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#E5DFC8",
+      "count": 16
+    },
+    {
+      "symbol": "Cgd",
+      "unit_name": "Gros Ventre Formation, Death Canyon Limestone Member",
+      "unit_age": "Middle Cambrian",
+      "scale": "1:62,500",
+      "color_hex": "#758EA1",
+      "count": 15
+    },
+    {
+      "symbol": "IPMw",
+      "unit_name": "Wells Formation, lower unit",
+      "unit_age": "Pennsylvanian and Mississippian",
+      "scale": "1:24,000",
+      "color_hex": "#9FB3C0",
+      "count": 15
+    },
+    {
+      "symbol": "Kt",
+      "unit_name": "Thermopolis Shale",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#8F9F8A",
+      "count": 15
+    },
+    {
+      "symbol": "Qtg",
+      "unit_name": "Terrace gravel",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#DDD3B4",
+      "count": 15
+    },
+    {
+      "symbol": "QTcg",
+      "unit_name": "Unnamed conglomerate",
+      "unit_age": "Pleistocene and Pliocene",
+      "scale": "1:24,000",
+      "color_hex": "#D5C5A3",
+      "count": 14
+    },
+    {
+      "symbol": "PIPMw",
+      "unit_name": "Wells Formation and associated rocks, undivided",
+      "unit_age": "Permian, Pennsylvanian, and Mississippian",
+      "scale": "1:24,000",
+      "color_hex": "#8FA6B8",
+      "count": 13
+    },
+    {
+      "symbol": "Jt",
+      "unit_name": "Twin Creek Limestone",
+      "unit_age": "Middle Jurassic",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#C8A992",
+      "count": 12
+    },
+    {
+      "symbol": "Kcvr",
+      "unit_name": "Cloverly Formation, upper rusty beds member",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#B2BFA8",
+      "count": 12
+    },
+    {
+      "symbol": "Qag",
+      "unit_name": "Alluvium and glaciofluvial deposits",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#E5DFC8",
+      "count": 12
+    },
+    {
+      "symbol": "Jus",
+      "unit_name": "Upper Sundance Formation",
+      "unit_age": "Upper Jurassic",
+      "scale": "1:24,000",
+      "color_hex": "#CEB39A",
+      "count": 11
+    },
+    {
+      "symbol": "Kf",
+      "unit_name": "Frontier Formation",
+      "unit_age": "Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#B8BE98",
+      "count": 11
+    },
+    {
+      "symbol": "Kmd",
+      "unit_name": "Muddy Sandstone Member (Thermopolis Shale)",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#8F9F8A",
+      "count": 11
+    },
+    {
+      "symbol": "PNMta",
+      "unit_name": "Tensleep Sandstone and Amsden Formation",
+      "unit_age": "Pennsylvanian and Mississippian",
+      "scale": "1:62,500",
+      "color_hex": "#9FB3C0",
+      "count": 11
+    },
+    {
+      "symbol": "Trb",
+      "unit_name": "Red basaltic scoria and basalt flows",
+      "unit_age": "Tertiary (Miocene–Pliocene)",
+      "scale": "1:24,000",
+      "color_hex": "#C5937B",
+      "count": 11
+    },
+    {
+      "symbol": "Kb",
+      "unit_name": "Bacon Ridge Sandstone",
+      "unit_age": "Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#B8BE98",
+      "count": 10
+    },
+    {
+      "symbol": "PIPw",
+      "unit_name": "Wells Formation, upper unit",
+      "unit_age": "Permian and Pennsylvanian",
+      "scale": "1:24,000",
+      "color_hex": "#8FA6B8",
+      "count": 10
+    },
+    {
+      "symbol": "Qlg",
+      "unit_name": "Landslide and glacial debris",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#D6B59C",
+      "count": 10
+    },
+    {
+      "symbol": "Xmo",
+      "unit_name": "Mount Owen Quartz Monzonite and associated pegmatite",
+      "unit_age": "Early Proterozoic",
+      "scale": "1:62,500",
+      "color_hex": "#AC9BA0",
+      "count": 10
+    },
+    {
+      "symbol": "Kcvv",
+      "unit_name": "Cloverly Formation, middle variegated member",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#B2BFA8",
+      "count": 9
+    },
+    {
+      "symbol": "Tcd",
+      "unit_name": "Camp Davis Formation",
+      "unit_age": "Miocene",
+      "scale": "1:24,000",
+      "color_hex": "#D6BA8A",
+      "count": 9
+    },
+    {
+      "symbol": "Wr",
+      "unit_name": "Rendezvous Metagabbro",
+      "unit_age": "Late Archean",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#7E7A86",
+      "count": 9
+    },
+    {
+      "symbol": "Cgp",
+      "unit_name": "Gallatin Limestone and Gros Ventre Formation, Park Shale Member",
+      "unit_age": "Upper and Middle Cambrian",
+      "scale": "1:24,000",
+      "color_hex": "#758EA1",
+      "count": 8
+    },
+    {
+      "symbol": "Cwf",
+      "unit_name": "Gros Ventre Formation (Wolsey Shale Member) and Flathead Sandstone",
+      "unit_age": "Middle Cambrian",
+      "scale": "1:24,000",
+      "color_hex": "#758EA1",
+      "count": 8
+    },
+    {
+      "symbol": "Qb",
+      "unit_name": "Lithified talus breccia",
+      "unit_age": "Quaternary",
+      "scale": "1:24,000",
+      "color_hex": "#CFC4AE",
+      "count": 8
+    },
+    {
+      "symbol": "Tp",
+      "unit_name": "Perlite",
+      "unit_age": "Tertiary",
+      "scale": "1:24,000",
+      "color_hex": "#CCA49B",
+      "count": 8
+    },
+    {
+      "symbol": "Qal",
+      "unit_name": "Alluvium of modern channels and flood plains",
+      "unit_age": "Holocene",
+      "scale": "1:24,000",
+      "color_hex": "#E5DFC8",
+      "count": 7
+    },
+    {
+      "symbol": "Tab",
+      "unit_name": "Andesite and basalt",
+      "unit_age": "Upper Miocene",
+      "scale": "1:62,500",
+      "color_hex": "#B6918B",
+      "count": 7
+    },
+    {
+      "symbol": "Th",
+      "unit_name": "Huckleberry Ridge Tuff",
+      "unit_age": "Pliocene",
+      "scale": "1:24,000",
+      "color_hex": "#CCA49B",
+      "count": 7
+    },
+    {
+      "symbol": "Tra",
+      "unit_name": "Ankareh Shale",
+      "unit_age": "Upper and Lower Triassic",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#BC8774",
+      "count": 7
+    },
+    {
+      "symbol": "Trp",
+      "unit_name": "Chugwater Formation, Popo Agie Member",
+      "unit_age": "Upper Triassic",
+      "scale": "1:24,000",
+      "color_hex": "#BC8774",
+      "count": 7
+    },
+    {
+      "symbol": "Wom",
+      "unit_name": "Areas where gneiss contains abundant pods and lenses of metagabbro",
+      "unit_age": "Late Archean",
+      "scale": "1:62,500",
+      "color_hex": "#9F9398",
+      "count": 7
+    },
+    {
+      "symbol": "Tr",
+      "unit_name": "Rhyolite",
+      "unit_age": "Upper Miocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#C5937B",
+      "count": 6
+    },
+    {
+      "symbol": "Jsp",
+      "unit_name": "Stump Formation and Preuss Redbeds",
+      "unit_age": "Upper and Middle Jurassic",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#C8A992",
+      "count": 5
+    },
+    {
+      "symbol": "Qjlo",
+      "unit_name": "Outwash gravel graded to Jackson Lake moraine",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#D4DAC7",
+      "count": 5
+    },
+    {
+      "symbol": "Qsb",
+      "unit_name": "Slump block deposits",
+      "unit_age": "Quaternary",
+      "scale": "1:24,000",
+      "color_hex": "#D6B59C",
+      "count": 5
+    },
+    {
+      "symbol": "TKp",
+      "unit_name": "Pinyon Conglomerate",
+      "unit_age": "Paleocene and Upper Cretaceous",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#C4AE84",
+      "count": 5
+    },
+    {
+      "symbol": "Kbr",
+      "unit_name": "Bear River Formation",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#9AA98E",
+      "count": 4
+    },
+    {
+      "symbol": "Qob",
+      "unit_name": "Older braided outwash and alluvial gravel",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#E5DFC8",
+      "count": 4
+    },
+    {
+      "symbol": "Td",
+      "unit_name": "Dacite flows",
+      "unit_age": "Tertiary",
+      "scale": "1:62,500",
+      "color_hex": "#CCA49B",
+      "count": 4
+    },
+    {
+      "symbol": "Tg1",
+      "unit_name": "Drift(?) probably related to glaciation 1",
+      "unit_age": "Pliocene",
+      "scale": "1:24,000",
+      "color_hex": "#CBB286",
+      "count": 4
+    },
+    {
+      "symbol": "Wag",
+      "unit_name": "Augen gneiss",
+      "unit_age": "Late Archean",
+      "scale": "1:62,500",
+      "color_hex": "#9F9398",
+      "count": 4
+    },
+    {
+      "symbol": "Xg",
+      "unit_name": "Granitic rocks of the Gros Ventre Range",
+      "unit_age": "Early Proterozoic",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#AC9BA0",
+      "count": 4
+    },
+    {
+      "symbol": "pCgm",
+      "unit_name": "Precambrian gneiss and migmatite",
+      "unit_age": "Late Archean",
+      "scale": "1:24,000",
+      "color_hex": "#9F9398",
+      "count": 4
+    },
+    {
+      "symbol": "Cp",
+      "unit_name": "Gros Ventre Formation, Park Shale Member",
+      "unit_age": "Middle Cambrian",
+      "scale": "1:24,000",
+      "color_hex": "#758EA1",
+      "count": 3
+    },
+    {
+      "symbol": "Jsg",
+      "unit_name": "Sundance and Gypsum Spring Formations",
+      "unit_age": "Upper and Middle Jurassic",
+      "scale": "1:62,500",
+      "color_hex": "#CEB39A",
+      "count": 3
+    },
+    {
+      "symbol": "Kg",
+      "unit_name": "Gannett Group",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:62,500",
+      "color_hex": "#B2BFA8",
+      "count": 3
+    },
+    {
+      "symbol": "Ks",
+      "unit_name": "Sohare Formation",
+      "unit_age": "Upper Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#B8BE98",
+      "count": 3
+    },
+    {
+      "symbol": "PPNMwa",
+      "unit_name": "Wells and Amsden Formations",
+      "unit_age": "Permian, Pennsylvanian and Mississippian",
+      "scale": "1:62,500",
+      "color_hex": "#8FA6B8",
+      "count": 3
+    },
+    {
+      "symbol": "Qgt",
+      "unit_name": "Glacial till and glaciofluvial terrace deposits",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#D4DAC7",
+      "count": 3
+    },
+    {
+      "symbol": "Qlso",
+      "unit_name": "Older landslide debris (unit 2)",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#D6B59C",
+      "count": 3
+    },
+    {
+      "symbol": "Qlt",
+      "unit_name": "Landslide and talus deposits",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#D6B59C",
+      "count": 3
+    },
+    {
+      "symbol": "Tcdc",
+      "unit_name": "Camp Davis Formation, gray cliff-forming conglomerate",
+      "unit_age": "Miocene",
+      "scale": "1:24,000",
+      "color_hex": "#D6BA8A",
+      "count": 3
+    },
+    {
+      "symbol": "Tgp",
+      "unit_name": "Gray felsite porphyry",
+      "unit_age": "Tertiary",
+      "scale": "1:24,000",
+      "color_hex": "#CCA49B",
+      "count": 3
+    },
+    {
+      "symbol": "To",
+      "unit_name": "Obsidian pipes",
+      "unit_age": "Upper Miocene",
+      "scale": "1:24,000 & 1:62,500",
+      "color_hex": "#CCA49B",
+      "count": 3
+    },
+    {
+      "symbol": "Trrp",
+      "unit_name": "Chugwater Formation, Red Peak Member",
+      "unit_age": "Lower Triassic",
+      "scale": "1:24,000",
+      "color_hex": "#BC8774",
+      "count": 3
+    },
+    {
+      "symbol": "Cw",
+      "unit_name": "Gros Ventre Formation, Wolsey Shale Member",
+      "unit_age": "Middle Cambrian",
+      "scale": "1:24,000",
+      "color_hex": "#758EA1",
+      "count": 2
+    },
+    {
+      "symbol": "KJc",
+      "unit_name": "Cloverly and Morrison Formations",
+      "unit_age": "Cretaceous and Jurassic",
+      "scale": "1:62,500",
+      "color_hex": "#AAB89E",
+      "count": 2
+    },
+    {
+      "symbol": "Kc",
+      "unit_name": "Cody Shale",
+      "unit_age": "Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#9DA695",
+      "count": 2
+    },
+    {
+      "symbol": "Kmt",
+      "unit_name": "Mowry and Thermopolis Shales",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:62,500",
+      "color_hex": "#B2BFA8",
+      "count": 2
+    },
+    {
+      "symbol": "PCd",
+      "unit_name": "Diabase dikes",
+      "unit_age": "Middle or early Proterozoic",
+      "scale": "1:62,500",
+      "color_hex": "#7E7A86",
+      "count": 2
+    },
+    {
+      "symbol": "QTc",
+      "unit_name": "Conglomerate",
+      "unit_age": "Pleistocene and Pliocene",
+      "scale": "1:24,000",
+      "color_hex": "#D5C5A3",
+      "count": 2
+    },
+    {
+      "symbol": "QTgd",
+      "unit_name": "Glacial drift",
+      "unit_age": "Pleistocene and/or Pliocene",
+      "scale": "1:62,500",
+      "color_hex": "#CED4BE",
+      "count": 2
+    },
+    {
+      "symbol": "Qbro",
+      "unit_name": "Outwash gravel graded to Burned Ridge moraine",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#D4DAC7",
+      "count": 2
+    },
+    {
+      "symbol": "Qlsoo",
+      "unit_name": "Oldest landslide debris (unit 3)",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#D6B59C",
+      "count": 2
+    },
+    {
+      "symbol": "Qlsy",
+      "unit_name": "Younger landslide debris (unit 1)",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#D6B59C",
+      "count": 2
+    },
+    {
+      "symbol": "Qly",
+      "unit_name": "Leidy Formation",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#BFD0C8",
+      "count": 2
+    },
+    {
+      "symbol": "Qwl",
+      "unit_name": "White lacustrine deposits",
+      "unit_age": "Holocene and Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#BFD0C8",
+      "count": 2
+    },
+    {
+      "symbol": "Trcm",
+      "unit_name": "Chugwater Formation, Crow Mountain Sandstone Member",
+      "unit_age": "Triassic",
+      "scale": "1:24,000",
+      "color_hex": "#BC8774",
+      "count": 2
+    },
+    {
+      "symbol": "Trr",
+      "unit_name": "Chugwater Formation, Red Peak Member",
+      "unit_age": "Lower Triassic",
+      "scale": "1:24,000",
+      "color_hex": "#BC8774",
+      "count": 2
+    },
+    {
+      "symbol": "Trt",
+      "unit_name": "Thaynes Formation",
+      "unit_age": "Lower Triassic",
+      "scale": "1:62,500",
+      "color_hex": "#C5937B",
+      "count": 2
+    },
+    {
+      "symbol": "Trw",
+      "unit_name": "Woodside Formation",
+      "unit_age": "Lower Triassic",
+      "scale": "1:62,500",
+      "color_hex": "#C5937B",
+      "count": 2
+    },
+    {
+      "symbol": "Ttec",
+      "unit_name": "Teewinot Formation, conglomerate member",
+      "unit_age": "Upper Miocene",
+      "scale": "1:24,000",
+      "color_hex": "#DFC99B",
+      "count": 2
+    },
+    {
+      "symbol": "Woo",
+      "unit_name": "Biotite gneiss with magnetite eyes",
+      "unit_age": "Late Archean",
+      "scale": "1:62,500",
+      "color_hex": "#9F9398",
+      "count": 2
+    },
+    {
+      "symbol": "Kcv",
+      "unit_name": "Cloverly Formation",
+      "unit_age": "Lower Cretaceous",
+      "scale": "1:24,000",
+      "color_hex": "#B2BFA8",
+      "count": 1
+    },
+    {
+      "symbol": "QTg",
+      "unit_name": "Older glacial drift and gravel",
+      "unit_age": "Pleistocene and Pliocene",
+      "scale": "1:24,000",
+      "color_hex": "#CED4BE",
+      "count": 1
+    },
+    {
+      "symbol": "Qg2+Qc",
+      "unit_name": "Glacial debris (glaciation 2) intermixed with colluvium",
+      "unit_age": "Pleistocene and Holocene",
+      "scale": "1:24,000",
+      "color_hex": "#CFC4AE",
+      "count": 1
+    },
+    {
+      "symbol": "Qlys",
+      "unit_name": "Leidy Formation, sandstone and siltstone facies",
+      "unit_age": "Pleistocene",
+      "scale": "1:24,000",
+      "color_hex": "#BFD0C8",
+      "count": 1
+    },
+    {
+      "symbol": "Qo4j",
+      "unit_name": "Deposits related to glaciation 4 - outwash gravel forming terraces graded to Jackson Lake moraine",
+      "unit_age": "Pleistocene",
+      "scale": "1:62,500",
+      "color_hex": "#D4DAC7",
+      "count": 1
+    },
+    {
+      "symbol": "Qtr",
+      "unit_name": "Travertine",
+      "unit_age": "Holocene",
+      "scale": "1:24,000",
+      "color_hex": "#BFD0C8",
+      "count": 1
+    },
+    {
+      "symbol": "Tb",
+      "unit_name": "Basalt",
+      "unit_age": "Tertiary",
+      "scale": "1:62,500",
+      "color_hex": "#B6918B",
+      "count": 1
+    },
+    {
+      "symbol": "Tc",
+      "unit_name": "Colter Formation",
+      "unit_age": "Middle and lower Miocene",
+      "scale": "1:24,000",
+      "color_hex": "#D3BE95",
+      "count": 1
+    },
+    {
+      "symbol": "Tcgn",
+      "unit_name": "Conglomerate containing no volcanic material",
+      "unit_age": "Eocene?",
+      "scale": "1:62,500",
+      "color_hex": "#CCA49B",
+      "count": 1
+    },
+    {
+      "symbol": "Thb",
+      "unit_name": "Huckleberry Ridge Tuff, Member B",
+      "unit_age": "Pliocene",
+      "scale": "1:62,500",
+      "color_hex": "#CCA49B",
+      "count": 1
+    },
+    {
+      "symbol": "Ths",
+      "unit_name": "Hoback Formation, Skyline Trail Conglomerate Member",
+      "unit_age": "Paleocene",
+      "scale": "1:24,000",
+      "color_hex": "#CBB286",
+      "count": 1
+    },
+    {
+      "symbol": "Tpp",
+      "unit_name": "Pumice breccia and tuffaceous sandstone",
+      "unit_age": "Tertiary",
+      "scale": "1:24,000",
+      "color_hex": "#CCA49B",
+      "count": 1
+    },
+    {
+      "symbol": "Ts",
+      "unit_name": "Scoria",
+      "unit_age": "Tertiary",
+      "scale": "1:24,000",
+      "color_hex": "#B6918B",
+      "count": 1
+    },
+    {
+      "symbol": "Tsm",
+      "unit_name": "Detachment mass of Madison Limestone in Teewinot Formation",
+      "unit_age": "Upper Miocene",
+      "scale": "1:24,000",
+      "color_hex": "#9FB0B8",
+      "count": 1
+    },
+    {
+      "symbol": "Ttem",
+      "unit_name": "Detachment mass of Madison Limestone within Teewinot Formation",
+      "unit_age": "Upper Miocene",
+      "scale": "1:62,500",
+      "color_hex": "#9FB0B8",
+      "count": 1
+    },
+    {
+      "symbol": "Wi",
+      "unit_name": "Magnetite iron-formation and associated anthophyllite schist, cordierite gneiss, and impure marble",
+      "unit_age": "Late Archean",
+      "scale": "1:62,500",
+      "color_hex": "#9F9398",
+      "count": 1
+    },
+    {
+      "symbol": "Ww",
+      "unit_name": "Webb Canyon Gneiss",
+      "unit_age": "Late Archean",
+      "scale": "1:62,500",
+      "color_hex": "#9F9398",
+      "count": 1
+    },
+    {
+      "symbol": "pC",
+      "unit_name": "Precambrian crystalline rocks, undivided",
+      "unit_age": "Archean and Proterozoic",
+      "scale": "1:24,000",
+      "color_hex": "#9F9398",
+      "count": 1
+    }
+  ]
+}

@@ -4,12 +4,9 @@ __pycache__/
 .venv
 .venv*
 
-# Generated datasets, binaries, tiles, and rendered story media (hosted separately on object storage)
-data/
-static/media/
+# Exported static build output & scratch artifacts
 dist/
-
-# Local OS & scratch artifacts
+_site/
 .DS_Store
 *.log
 *.tmp

@@ -1,8 +1,9 @@
 // Binary Decoder + Tablet-Safe Multi-Contaminant 3D Plume Canvas Engine for Leaflet
-// Decodes Carbon's VPL1 (Tier 1 2026 init) & VPH1 (Tier 2 lazy-loaded 1915-2036 per contaminant)
-// raw sparse run-length binary formats, composites with max-normalized exceedance dominance +
-// Tufte diagonal weave + verified/holistic confidence stippling, and renders zero-freeze
-// viewport-sized HiDPI canvas + viewport-clipped Marching Squares MCL contours in flowPane.
+// Decodes Carbon's VPL1 (Tier 1 2026 full-res 360x480 8-bit init) & VPH2/VPH1 (Tier 2 lazy-loaded
+// 1915-2036 per contaminant: VPH2-L1WS 180x240 4-bit anchored nibble-RLE + backward-compatible VPH1),
+// composites with max-normalized exceedance dominance + Tufte diagonal weave + verified/holistic
+// confidence stippling, and renders zero-freeze viewport-sized HiDPI canvas + viewport-clipped
+// Marching Squares MCL contours in flowPane.
 
 import { appUrl, hexToRgb } from "./shared.js";
 
@@ -264,6 +265,177 @@ export function decodeRunsIntoScratch(bytes, byteOffset, byteLen, nRuns, scratch
   }
 }
 
+function popcount4(mask) {
+  const m = mask & 0x0f;
+  return ((m >> 0) & 1) + ((m >> 1) & 1) + ((m >> 2) & 1) + ((m >> 3) & 1);
+}
+
+function resolveVph2Horizon(reqH, hMask) {
+  if ((hMask & (1 << reqH)) !== 0) return reqH;
+  // For pre-1996 frames (h_mask = 0b1001: L1 + Well Screen), map L2/L3 cleanly to WS (3), else L1 (0)
+  if (reqH !== 0 && (hMask & (1 << 3)) !== 0) return 3;
+  if ((hMask & 1) !== 0) return 0;
+  for (let h = 0; h < 4; h++) {
+    if ((hMask & (1 << h)) !== 0) return h;
+  }
+  return 0;
+}
+
+function horizonRankInMask(h, hMask) {
+  if ((hMask & (1 << h)) === 0) return -1;
+  return popcount4(hMask & ((1 << h) - 1));
+}
+
+/**
+ * Deterministic fallback builder for VPH2 anchored 4-bit -> 8-bit lookup table,
+ * matching scripts/build_compact_valley_plumes.py exactly.
+ */
+export function buildAnchoredU4ToU8(cMin, cMax, cAdv, cMcl) {
+  const lmin = Math.log10(cMin > 0 ? cMin : 0.01);
+  const lspan = Math.log10(cMax > cMin ? cMax : (cMin || 0.01) * 1000) - lmin;
+  const qAdv = Math.max(2, Math.min(253, Math.round(1 + (254 * (Math.log10(cAdv) - lmin)) / lspan)));
+  const qMcl = Math.max(qAdv + 5, Math.min(254, Math.round(1 + (254 * (Math.log10(cMcl) - lmin)) / lspan)));
+
+  const u8ToU4 = new Uint8Array(256);
+  for (let q = 1; q < 256; q++) {
+    let b;
+    if (q < qAdv) {
+      b = 1 + Math.min(4, Math.floor((5 * (q - 1)) / Math.max(1, qAdv - 1)));
+    } else if (q < qMcl) {
+      b = 6 + Math.min(4, Math.floor((5 * (q - qAdv)) / Math.max(1, qMcl - qAdv)));
+    } else {
+      b = 11 + Math.min(4, Math.floor((5 * (q - qMcl)) / Math.max(1, 256 - qMcl)));
+    }
+    u8ToU4[q] = b;
+  }
+
+  const u4ToU8 = new Uint8Array(16);
+  for (let b = 1; b < 16; b++) {
+    let first = -1;
+    let last = -1;
+    for (let q = 1; q < 256; q++) {
+      if (u8ToU4[q] === b) {
+        if (first < 0) first = q;
+        last = q;
+      }
+    }
+    if (first >= 0) {
+      u4ToU8[b] = Math.max(1, Math.min(255, (first + last + 1) >> 1));
+    }
+  }
+  return u4ToU8;
+}
+
+/**
+ * Sparse Nibble-Packed Run-Length Decoder for VPH2 (180x240 4-bit anchored).
+ * Each run: [pix_u16_le (2B), len_u8 (1B), packed_nibbles ((len+1)>>1 B)]
+ */
+export function decodeVph2RunsIntoCoarse(bytes, byteOffset, byteLen, nRuns, u4ToU8, outCoarse) {
+  outCoarse.fill(0);
+  if (!bytes || !byteLen || !nRuns) return;
+  let p = byteOffset;
+  const end = Math.min(bytes.length, byteOffset + byteLen);
+  const maxPix = outCoarse.length;
+  for (let i = 0; i < nRuns; i++) {
+    if (p + 3 > end) break;
+    const pix = bytes[p] | (bytes[p + 1] << 8);
+    const rlen = bytes[p + 2];
+    p += 3;
+    const nBytes = (rlen + 1) >> 1;
+    if (p + nBytes > end) break;
+    const lim = pix + rlen <= maxPix ? rlen : Math.max(0, maxPix - pix);
+    let j = 0;
+    let bp = p;
+    while (j + 1 < lim) {
+      const b = bytes[bp++];
+      outCoarse[pix + j] = u4ToU8[b & 0x0f];
+      outCoarse[pix + j + 1] = u4ToU8[(b >> 4) & 0x0f];
+      j += 2;
+    }
+    if (j < lim) {
+      const b = bytes[bp];
+      outCoarse[pix + j] = u4ToU8[b & 0x0f];
+    }
+    p += nBytes;
+  }
+}
+
+/**
+ * Bilinear upsample from coarse (nxC x nyC, e.g. 180x240) into full (nxF x nyF, e.g. 360x480),
+ * clamped to 0..255 and strictly masked by activeMap (>= 0).
+ */
+export function upsampleCoarseToFull(coarse, nxC, nyC, outFull, nxF, nyF, activeMap) {
+  if (nxC === nxF && nyC === nyF) {
+    for (let p = 0; p < outFull.length; p++) {
+      outFull[p] = activeMap && activeMap[p] < 0 ? 0 : coarse[p];
+    }
+    return;
+  }
+
+  // Fast exact cell-center 2x bilinear path (180x240 -> 360x480)
+  if (nxF === nxC * 2 && nyF === nyC * 2) {
+    let p = 0;
+    for (let rf = 0; rf < nyF; rf++) {
+      const rc = rf >> 1;
+      const oddR = rf & 1;
+      const rNear = rc;
+      const rFar = oddR ? (rc + 1 < nyC ? rc + 1 : rc) : (rc > 0 ? rc - 1 : 0);
+      const rowNear = rNear * nxC;
+      const rowFar = rFar * nxC;
+      for (let cf = 0; cf < nxF; cf++, p++) {
+        if (activeMap && activeMap[p] < 0) {
+          outFull[p] = 0;
+          continue;
+        }
+        const cc = cf >> 1;
+        const oddC = cf & 1;
+        const cNear = cc;
+        const cFar = oddC ? (cc + 1 < nxC ? cc + 1 : cc) : (cc > 0 ? cc - 1 : 0);
+        const v00 = coarse[rowNear + cNear];
+        const v10 = coarse[rowNear + cFar];
+        const v01 = coarse[rowFar + cNear];
+        const v11 = coarse[rowFar + cFar];
+        if ((v00 | v10 | v01 | v11) === 0) {
+          outFull[p] = 0;
+        } else {
+          const val = (9 * v00 + 3 * v10 + 3 * v01 + v11 + 8) >> 4;
+          outFull[p] = val > 255 ? 255 : val;
+        }
+      }
+    }
+    return;
+  }
+
+  // General bilinear fallback
+  const scaleY = nyC / nyF;
+  const scaleX = nxC / nxF;
+  let p = 0;
+  for (let rf = 0; rf < nyF; rf++) {
+    const sy = Math.max(0, Math.min(nyC - 1, (rf + 0.5) * scaleY - 0.5));
+    const r0 = Math.floor(sy);
+    const r1 = Math.min(nyC - 1, r0 + 1);
+    const wy = sy - r0;
+    const wy0 = 1 - wy;
+    const row0 = r0 * nxC;
+    const row1 = r1 * nxC;
+    for (let cf = 0; cf < nxF; cf++, p++) {
+      if (activeMap && activeMap[p] < 0) {
+        outFull[p] = 0;
+        continue;
+      }
+      const sx = Math.max(0, Math.min(nxC - 1, (cf + 0.5) * scaleX - 0.5));
+      const c0 = Math.floor(sx);
+      const c1 = Math.min(nxC - 1, c0 + 1);
+      const wx = sx - c0;
+      const wx0 = 1 - wx;
+      const v =
+        wy0 * (wx0 * coarse[row0 + c0] + wx * coarse[row0 + c1]) +
+        wy * (wx0 * coarse[row1 + c0] + wx * coarse[row1 + c1]);
+      outFull[p] = Math.max(0, Math.min(255, Math.round(v)));
+    }
+  }
+}
+
 function buildContaminantTables(meta) {
   const cMin = Number(meta.cMin) > 0 ? Number(meta.cMin) : 0.01;
   const cMax = Number(meta.cMax) > cMin ? Number(meta.cMax) : cMin * 1000;
@@ -336,7 +508,7 @@ function buildContaminantTables(meta) {
   };
 }
 
-function parseTier1Buffer(arrayBuffer) {
+export function parseTier1Buffer(arrayBuffer) {
   if (!arrayBuffer || arrayBuffer.byteLength < 80) {
     throw new Error("Tier 1 VPL1 binary is truncated or empty.");
   }
@@ -467,15 +639,109 @@ function parseTier1Buffer(arrayBuffer) {
   };
 }
 
-function parseTier2Buffer(arrayBuffer, expectedName) {
+export function parseTier2Buffer(arrayBuffer, expectedName) {
   if (!arrayBuffer || arrayBuffer.byteLength < 80) {
-    throw new Error(`Tier 2 VPH1 binary (${expectedName}) is truncated or empty.`);
+    throw new Error(`Tier 2 binary (${expectedName}) is truncated or empty.`);
   }
   const view = new DataView(arrayBuffer);
   const bytes = new Uint8Array(arrayBuffer);
   const magic = readAscii(view, 0, 4);
+
+  if (magic === "VPH2") {
+    const version = view.getUint16(4, true);
+    const cid = view.getUint16(6, true);
+    const nHorizons = view.getUint16(8, true);
+    const nTracks = view.getUint16(10, true);
+    const quantBits = view.getUint16(12, true);
+    const nSteps = view.getUint16(14, true);
+    const tForkIdx = view.getUint16(16, true);
+    const nx = view.getUint16(18, true);
+    const ny = view.getUint16(20, true);
+    const qAdvBin = view.getUint8(22);
+    const qMclBin = view.getUint8(23);
+
+    const cMin = view.getFloat32(26, true);
+    const cMax = view.getFloat32(30, true);
+    const cAdv = view.getFloat32(34, true);
+    const cMcl = view.getFloat32(38, true);
+
+    const stepsMetaOff = view.getUint32(42, true);
+    const tocOff = view.getUint32(46, true);
+    const payloadOff = view.getUint32(50, true);
+
+    let u4ToU8 = new Uint8Array(16);
+    let anyLutNonZero = false;
+    for (let i = 0; i < 16; i++) {
+      const v = bytes[54 + i];
+      u4ToU8[i] = v;
+      if (v > 0) anyLutNonZero = true;
+    }
+    if (!anyLutNonZero) {
+      u4ToU8 = buildAnchoredU4ToU8(cMin, cMax, cAdv, cMcl);
+    }
+
+    const steps = new Array(nSteps);
+    let totalPlanes = 0;
+    for (let s = 0; s < nSteps; s++) {
+      const pos = stepsMetaOff + s * 12;
+      const hMask = view.getUint8(pos + 6);
+      const tocBaseIdx = view.getUint32(pos + 8, true);
+      const planesThisStep = popcount4(hMask) * nTracks;
+      if (tocBaseIdx + planesThisStep > totalPlanes) {
+        totalPlanes = tocBaseIdx + planesThisStep;
+      }
+      steps[s] = {
+        index: s,
+        year: view.getFloat32(pos, true),
+        quarter: view.getUint8(pos + 4),
+        scenarioTag: view.getUint8(pos + 5),
+        hMask,
+        tocBaseIdx,
+      };
+    }
+
+    const tocOffsets = new Uint32Array(totalPlanes);
+    const tocLens = new Uint32Array(totalPlanes);
+    const tocRuns = new Uint32Array(totalPlanes);
+    for (let i = 0; i < totalPlanes; i++) {
+      const pos = tocOff + i * 12;
+      tocOffsets[i] = view.getUint32(pos, true);
+      tocLens[i] = view.getUint32(pos + 4, true);
+      tocRuns[i] = view.getUint32(pos + 8, true);
+    }
+    const tocBase = detectTocBase(tocOffsets, tocLens, payloadOff, bytes.length);
+
+    return {
+      format: "VPH2",
+      name: expectedName,
+      version,
+      cid,
+      nHorizons,
+      nTracks,
+      quantBits,
+      nSteps,
+      tForkIdx,
+      nx,
+      ny,
+      qAdvBin,
+      qMclBin,
+      cMin,
+      cMax,
+      cAdv,
+      cMcl,
+      u4ToU8,
+      steps,
+      tocOffsets,
+      tocLens,
+      tocRuns,
+      tocBase,
+      bytes,
+      byteLength: arrayBuffer.byteLength,
+    };
+  }
+
   if (magic !== "VPH1") {
-    throw new Error(`Invalid Tier 2 magic "${magic}" for ${expectedName} (expected "VPH1").`);
+    throw new Error(`Invalid Tier 2 magic "${magic}" for ${expectedName} (expected "VPH2" or "VPH1").`);
   }
 
   const version = view.getUint16(4, true);
@@ -504,6 +770,8 @@ function parseTier2Buffer(arrayBuffer, expectedName) {
       year: view.getFloat32(pos, true),
       quarter: view.getUint8(pos + 4),
       scenarioTag: view.getUint8(pos + 5),
+      hMask: 0x0f,
+      tocBaseIdx: s * nHorizons * nTracks,
     };
   }
 
@@ -520,11 +788,13 @@ function parseTier2Buffer(arrayBuffer, expectedName) {
   const tocBase = detectTocBase(tocOffsets, tocLens, payloadOff, bytes.length);
 
   return {
+    format: "VPH1",
     name: expectedName,
     version,
     cid,
     nHorizons,
     nTracks,
+    quantBits: 8,
     nSteps,
     tForkIdx,
     nx,
@@ -533,6 +803,7 @@ function parseTier2Buffer(arrayBuffer, expectedName) {
     cMax,
     cAdv,
     cMcl,
+    u4ToU8: null,
     steps,
     tocOffsets,
     tocLens,
@@ -543,8 +814,10 @@ function parseTier2Buffer(arrayBuffer, expectedName) {
   };
 }
 
-function selectTier2Step(t2, year, scenario, dewateringGpm) {
-  if (!t2 || !t2.steps || !t2.steps.length) return -1;
+export function selectTier2StepSpan(t2, year, scenario, dewateringGpm) {
+  if (!t2 || !t2.steps || !t2.steps.length) {
+    return { loIdx: -1, hiIdx: -1, alpha: 0 };
+  }
   const steps = t2.steps;
 
   // Benzene dewatering stress cases (scenario_tag 3 = 150 GPM, 4 = 400 GPM)
@@ -557,32 +830,48 @@ function selectTier2Step(t2, year, scenario, dewateringGpm) {
           : 0;
     if (wantTag === 3 || wantTag === 4) {
       for (let i = 0; i < steps.length; i++) {
-        if (steps[i].scenarioTag === wantTag) return i;
+        if (steps[i].scenarioTag === wantTag) {
+          return { loIdx: i, hiIdx: i, alpha: 0 };
+        }
       }
     }
   }
 
   const yr = Number(year);
-  let targetTag = 0;
-  if (yr > 2026.001) {
-    targetTag = scenario === "mitigated" ? 2 : 1;
-  } else {
-    targetTag = 0;
-  }
+  const targetTag = yr > 2026.001 ? (scenario === "mitigated" ? 2 : 1) : 0;
 
-  let bestIdx = -1;
-  let bestDiff = Infinity;
+  // Search strictly within the same scenarioTag (never interpolate across scenarioTag boundaries!)
+  let loIdx = -1;
+  let loYr = -Infinity;
+  let hiIdx = -1;
+  let hiYr = Infinity;
   for (let i = 0; i < steps.length; i++) {
-    if (steps[i].scenarioTag !== targetTag) continue;
-    const diff = Math.abs(steps[i].year - yr);
-    if (diff < bestDiff) {
-      bestDiff = diff;
-      bestIdx = i;
+    const st = steps[i];
+    if (st.scenarioTag !== targetTag) continue;
+    const sy = st.year;
+    if (Math.abs(sy - yr) < 1e-4) {
+      return { loIdx: i, hiIdx: i, alpha: 0 };
+    }
+    if (sy < yr && sy > loYr) {
+      loYr = sy;
+      loIdx = i;
+    } else if (sy > yr && sy < hiYr) {
+      hiYr = sy;
+      hiIdx = i;
     }
   }
-  if (bestIdx >= 0) return bestIdx;
 
-  // Fallback across all non-dewatering steps
+  if (loIdx >= 0 && hiIdx >= 0) {
+    const span = hiYr - loYr;
+    const alpha = span > 1e-6 ? Math.max(0, Math.min(1, (yr - loYr) / span)) : 0;
+    return { loIdx, hiIdx, alpha };
+  }
+  if (loIdx >= 0) return { loIdx, hiIdx: loIdx, alpha: 0 };
+  if (hiIdx >= 0) return { loIdx: hiIdx, hiIdx, alpha: 0 };
+
+  // Fallback across all non-dewatering steps (nearest single step, no cross-tag blending)
+  let bestIdx = -1;
+  let bestDiff = Infinity;
   for (let i = 0; i < steps.length; i++) {
     if (steps[i].scenarioTag > 2) continue;
     const diff = Math.abs(steps[i].year - yr);
@@ -591,7 +880,8 @@ function selectTier2Step(t2, year, scenario, dewateringGpm) {
       bestIdx = i;
     }
   }
-  return bestIdx >= 0 ? bestIdx : 0;
+  const idx = bestIdx >= 0 ? bestIdx : 0;
+  return { loIdx: idx, hiIdx: idx, alpha: 0 };
 }
 
 // Standard 16-case Marching Squares edge table (edges: 0=top, 1=right, 2=bottom, 3=left)
@@ -649,6 +939,8 @@ export function createValleyPlumesController({ basePath = "" } = {}) {
   let scratchVer = null; // Array<Uint8Array>(6)
   let scratchTot = null; // Array<Uint8Array>(6)
   let activeDecodedTrack = null; // Uint8Array(6) tracks which buffers were decoded for current frame
+  let vph2CoarseLo = null; // Reusable Uint8Array(nx*ny) for VPH2 coarse plane decode
+  let vph2CoarseHi = null; // Reusable Uint8Array(nx*ny) for VPH2 keyframe linear blend
 
   // Reusable 3-horizon vertical column cache for fast transect slicing
   let colCacheKey = "";
@@ -856,6 +1148,29 @@ export function createValleyPlumesController({ basePath = "" } = {}) {
     }
   }
 
+  function ensureVph2CoarseScratch(nPixCoarse) {
+    if (!vph2CoarseLo || vph2CoarseLo.length !== nPixCoarse) {
+      vph2CoarseLo = new Uint8Array(nPixCoarse);
+      vph2CoarseHi = new Uint8Array(nPixCoarse);
+    }
+  }
+
+  function decodeVph2SingleStep(t2, stepIdx, horizon, track, outCoarse) {
+    const st = t2.steps[stepIdx];
+    const hEff = resolveVph2Horizon(Math.max(0, Math.min(t2.nHorizons - 1, horizon)), st.hMask);
+    const rank = horizonRankInMask(hEff, st.hMask);
+    if (rank < 0) {
+      outCoarse.fill(0);
+      return;
+    }
+    const tr = Math.max(0, Math.min(t2.nTracks - 1, track));
+    const idx = st.tocBaseIdx + rank * t2.nTracks + tr;
+    const off = t2.tocBase + t2.tocOffsets[idx];
+    const len = t2.tocLens[idx];
+    const runs = t2.tocRuns[idx];
+    decodeVph2RunsIntoCoarse(t2.bytes, off, len, runs, t2.u4ToU8, outCoarse);
+  }
+
   function decodeContaminantPlane(cid, horizon, track, outScratch) {
     if (!tier1) {
       outScratch.fill(0);
@@ -867,14 +1182,38 @@ export function createValleyPlumesController({ basePath = "" } = {}) {
     if (useTier2) {
       touchTier2(name);
       const t2 = tier2Map.get(name);
-      const stepIdx = selectTier2Step(t2, state.year, state.scenario, state.dewateringGpm);
-      if (stepIdx < 0) {
+      const span = selectTier2StepSpan(t2, state.year, state.scenario, state.dewateringGpm);
+      if (span.loIdx < 0) {
         outScratch.fill(0);
         return false;
       }
+
+      if (t2.format === "VPH2") {
+        const nPixCoarse = t2.nx * t2.ny;
+        ensureVph2CoarseScratch(nPixCoarse);
+        decodeVph2SingleStep(t2, span.loIdx, horizon, track, vph2CoarseLo);
+        if (span.hiIdx !== span.loIdx && span.alpha > 0) {
+          decodeVph2SingleStep(t2, span.hiIdx, horizon, track, vph2CoarseHi);
+          const a = span.alpha;
+          const b = 1 - a;
+          for (let i = 0; i < nPixCoarse; i++) {
+            const vLo = vph2CoarseLo[i];
+            const vHi = vph2CoarseHi[i];
+            if ((vLo | vHi) === 0) {
+              vph2CoarseLo[i] = 0;
+            } else {
+              vph2CoarseLo[i] = Math.max(0, Math.min(255, Math.round(vLo * b + vHi * a)));
+            }
+          }
+        }
+        upsampleCoarseToFull(vph2CoarseLo, t2.nx, t2.ny, outScratch, tier1.nx, tier1.ny, tier1.activeMap);
+        return true;
+      }
+
+      // Backward-compatible VPH1 full-res 8-bit decode
       const h = Math.max(0, Math.min(t2.nHorizons - 1, horizon));
       const tr = Math.max(0, Math.min(t2.nTracks - 1, track));
-      const idx = (stepIdx * t2.nHorizons + h) * t2.nTracks + tr;
+      const idx = (span.loIdx * t2.nHorizons + h) * t2.nTracks + tr;
       const off = t2.tocBase + t2.tocOffsets[idx];
       const len = t2.tocLens[idx];
       const runs = t2.tocRuns[idx];
@@ -882,7 +1221,7 @@ export function createValleyPlumesController({ basePath = "" } = {}) {
       return true;
     }
 
-    // Tier 1 (2026 baseline snapshot — immediate zero-wait rendering)
+    // Tier 1 (2026 baseline snapshot — immediate zero-wait full-res 360x480 8-bit rendering)
     const h = Math.max(0, Math.min(tier1.nHorizons - 1, horizon));
     const tr = Math.max(0, Math.min(tier1.nTracks - 1, track));
     const idx = (cid * tier1.nHorizons + h) * tier1.nTracks + tr;
@@ -1668,6 +2007,8 @@ export function createValleyPlumesController({ basePath = "" } = {}) {
     if (scratchTot) {
       for (const b of scratchTot) if (b) total += b.byteLength;
     }
+    if (vph2CoarseLo) total += vph2CoarseLo.byteLength;
+    if (vph2CoarseHi) total += vph2CoarseHi.byteLength;
     if (colCache) {
       for (const entry of colCache.values()) {
         for (const b of entry.ver) total += b.byteLength;

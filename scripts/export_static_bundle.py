@@ -237,6 +237,13 @@ def _feature_matrix(static_dir: Path | None = None) -> list[dict[str, str]]:
             "explanation": "All editorial tabs, 36-document POWJH synthesis, deploy guide, and HTTP Range-seekable PFAS MP4/GIF assets stream statically from Spaces.",
         },
         {
+            "feature": "112-Year 3D Valley Plumes (Two-Tier VPL1 + VPH2)",
+            "status": "full",
+            "status_label": "100% Static",
+            "runtime_dependency": "data/valley_plumes_2026_init.bin (VPL1, 452 KB) + data/plumes/hist_*.bin (6× VPH2, ~3.7 MB raw / ~1.7 MB gzip)",
+            "explanation": "Full-res 360×480 8-bit 2026 snapshot (VPL1) renders immediately, while 6 compact VPH2 histories (180×240 anchored 4-bit nibble-RLE, 1915–2036 A/B) stream lazily on demand with < 10 MB tablet JS RAM.",
+        },
+        {
             "feature": "Custom Draw-Your-Own Cross-Section",
             "status": "full",
             "status_label": "100% Static (client-side hydro_grid.bin slicer)",
@@ -340,7 +347,7 @@ def export_static_bundle(
             "file_count": 0,
             "raw_bytes": 0,
             "gzip_bytes": 0,
-            "notes": "Initial map overlays, 5,847 WSEO wells, 3D MODFLOW 6 flow_field.bin, 11 risk simulations, 5 cross-section presets, 3D terrain, on-demand 3D GPU & PFAS model datasets (mf6_pfas_3d, gpu_pfas_3d, gpu_fish_creek_n, gpu_south_park_n, gpu_jackson_benzene), and editorial datasets.",
+            "notes": "Initial map overlays, 5,847 WSEO wells, 3D MODFLOW 6 flow_field.bin, two-tier VPL1 (452 KB) + 6× compact VPH2 (~3.7 MB raw / ~1.7 MB gzip) valley plumes, 11 risk simulations, 5 cross-section presets, 3D terrain, on-demand 3D GPU & PFAS model datasets, and editorial datasets.",
             "cache_control": "public, max-age=3600",
             "content_encoding": "CDN gzip / brotli",
         },

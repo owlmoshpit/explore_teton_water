@@ -32,9 +32,9 @@ python3 server.py --port 8140 --bind 127.0.0.1
 python3 server.py --base-path /water
 ```
 
-## Data & Media Pipeline (Not Committed to Git)
+## Data & Media Pipeline
 
-To keep the repository lean (~5 MB), generated datasets (`data/`, ~72 MB) and rendered story animations (`static/media/`, ~99 MB) are excluded via `.gitignore` and hosted separately on static object storage.
+Precomputed normalized datasets (`data/`, using the compact `VPH2` 112-year plume format at `3.74 MB` raw / `1.67 MB` gzip) and rendered story animations (`static/media/`) are included so the app runs out-of-the-box locally and on GitHub Pages. To regenerate them from upstream public APIs and 3D GPU models:
 
 ### 1. Public Data & Geology Refresh
 ```bash

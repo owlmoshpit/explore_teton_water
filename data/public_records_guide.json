@@ -1,0 +1,306 @@
+{
+  "generated_at": "2026-12-09T05:20:00Z",
+  "title": "Public Records & Data Request Guide",
+  "subtitle": "Exact agencies, permit IDs, and copy-ready Wyoming Public Records Act requests to validate, calibrate, and close data gaps across every Jackson Hole water model.",
+  "statute_note": "Under the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), environmental permits, lab monitoring sheets, remediation files, and public special-district utility records are public records. Unlike surface-water WYPDES discharges (which flow to EPA ECHO), most Wyoming Class V UIC groundwater monitoring, LUST remediation files, and local well testing tables are not published on live self-service dashboards and must be requested directly.",
+  "portals": [
+    {
+      "id": "wdeq_prr",
+      "name": "WDEQ Public Records Portal (NextRequest)",
+      "agency": "Wyoming Dept. of Environmental Quality",
+      "url": "https://wydeq.nextrequest.com",
+      "covers": "Class V UIC monitoring reports, Storage Tank Program (LUST) remediation & NFA files, WWTP groundwater compliance wells, construction dewatering permits, PFAS site files. You can also search previously fulfilled requests (e.g., PRR #24-540)."
+    },
+    {
+      "id": "wdeq_uic",
+      "name": "WDEQ Class V UIC & Public Notices",
+      "agency": "WDEQ Water Quality Division",
+      "url": "https://deq.wyoming.gov/water-quality/groundwater/uic-class-v/",
+      "covers": "Draft Class V injection permits, statements of basis, monitoring-well layouts, and 30-day public comment packets for TVWSD, APWSD, Evans MHP, and Wilson Homestead."
+    },
+    {
+      "id": "epa_echo",
+      "name": "EPA ECHO & SDWIS Envirofacts",
+      "agency": "U.S. EPA Region 8",
+      "url": "https://echo.epa.gov/",
+      "covers": "Electronic surface-water NetDMR discharge reports (Town of Jackson WWTP WY0021458) and federal Safe Drinking Water Act (SDWIS) violation & compliance histories for every Teton County PWS."
+    },
+    {
+      "id": "town_jackson",
+      "name": "Town of Jackson Public Records",
+      "agency": "Town of Jackson",
+      "url": "https://www.jacksonwy.gov/",
+      "covers": "WWTP engineering/BNR upgrade designs, municipal wellfield sampling (West Snow King & Elk Refuge), downtown dewatering permits, and Sept 2026 E. coli incident distribution sampling logs."
+    },
+    {
+      "id": "local_districts",
+      "name": "Special Districts, Teton County & JAC Airport",
+      "agency": "TVWSD · APWSD · JAC Airport Board · TCD",
+      "url": "https://www.tetoncountywy.gov/",
+      "covers": "Public special districts (Teton Village W&SD, Aspens Pines W&SD, Rafter J ISD) and the Jackson Hole Airport Board are public entities under W.S. § 16-4-201; Teton Conservation District publishes county groundwater summaries and well-testing data."
+    }
+  ],
+  "projects": [
+    { "id": "pfas", "label": "JAC Airport PFAS", "route": "#pfas" },
+    { "id": "fish_creek", "label": "West Bank / Fish Creek N", "route": "#models/fish-creek" },
+    { "id": "south_park", "label": "South Park / Flat Creek N & NH₃", "route": "#models/south-park" },
+    { "id": "jackson_benzene", "label": "Downtown Jackson Benzene", "route": "#models/jackson-benzene" },
+    { "id": "wilson_gas", "label": "Wilson Gas (Station 22)", "route": "#map" },
+    { "id": "ecoli", "label": "Town of Jackson E. coli", "route": "#ecoli" },
+    { "id": "subsurface", "label": "Valley Geology & Wells", "route": "#subsurface" }
+  ],
+  "requests": [
+    {
+      "id": "pfas_phase1_3_raw",
+      "title": "JAC Airport PFAS Phase 1–3/4 Complete Analytical Tables & Well Screen Depths",
+      "project": "pfas",
+      "priority": "high",
+      "agency": "Jackson Hole Airport Board / WDEQ",
+      "portal_url": "https://wydeq.nextrequest.com",
+      "portal_label": "WDEQ NextRequest (or JAC Board PRR)",
+      "identifiers": [
+        "Jackson Hole Airport (JAC) AFFF / PFAS Investigation",
+        "Phase 1, Phase 2, Phase 3 & any Phase 4 Sampling Reports",
+        "Queens Ln / Sagebrush Dr / Wenzel Ln / Airport Monitoring Wells"
+      ],
+      "what_to_ask": "Full analytical data tables (including exact detection limits and non-detects, PFOA/PFOS/PFHxS/PFBS breakdown, sample dates, well total depths, and screened intervals) for all on-airport monitoring wells and off-airport private wells sampled in Phases 1–4, plus any 2024–2026 resampling south of the Gros Ventre River.",
+      "model_impact": "Directly tests our 3D GPU vs. CPU model split in the southern corridor: (1) verifies whether East-to-West Snake River underflow toward Green Ln / lower Fish Creek (predicted 4.1–5.5 ppt in the GPU model vs. 1.0 ppt in CPU) is real or an over-prediction, (2) pins down exact well-screen vertical mixing (L1 vs. L2/L3), and (3) calibrates the 1979–2018 AFFF release mass curve instead of relying on summary press counts.",
+      "current_gap": "Publicly available JAC summaries report pass/fail counts and select peaks (e.g., 84% ND in Phase 3, 288-well corridor totals) without full per-well coordinates, screen depths, or Queens Ln / south-of-Gros-Ventre resampling sheets.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies (PDF and Excel/CSV where available) of all Phase 1, Phase 2, Phase 3, and subsequent (2023–present) PFAS groundwater investigation reports, laboratory analytical summary tables (including non-detects and reporting limits), and monitoring-well construction/screen-depth logs for the Jackson Hole Airport (JAC) PFAS investigation in Teton County, Wyoming, including any off-site residential well testing summaries (with homeowner names/PII redacted as appropriate) along Sagebrush Dr., Queens Ln., Wenzel Ln., and areas south of the Gros Ventre River."
+    },
+    {
+      "id": "pfas_afff_inventory",
+      "title": "JAC Airport Historical AFFF Usage, Nozzle Testing & Fire-Training Logs (1979–2019)",
+      "project": "pfas",
+      "priority": "medium",
+      "agency": "Jackson Hole Airport Board / FAA",
+      "portal_url": "https://www.jacksonholeairport.com/",
+      "portal_label": "Jackson Hole Airport Board PRR",
+      "identifiers": [
+        "FAA Part 139 ARFF Triennial Drills & Nozzle Tests",
+        "3% / 6% AFFF Foam Concentrate Purchase & Disposal Logs",
+        "Fluorine-Free Foam (F3) / No-Foam Test Cart Transition Records"
+      ],
+      "what_to_ask": "Historical AFFF concentrate purchase/inventory logs, annual Part 139 ARFF equipment calibration/discharge locations on the apron/ramp, and exact dates when live-foam discharges stopped and fluorine-free alternatives began.",
+      "model_impact": "Tightens the 1979–2018 source mass-flux assumption in our 3D PFAS model. Because JAC had no dedicated burn pit (only ramp/apron ARFF nozzle testing and occasional emergencies), exact concentrate volumes and discharge pad coordinates sharpen both total mass-in-place and post-2026 tailing speed.",
+      "current_gap": "Our current source loading is inverse-calibrated to match observed monitoring-well and corridor concentrations rather than measured historical AFFF gallonage.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies of records documenting historical Aqueous Film-Forming Foam (AFFF) concentrate purchases, inventory, annual FAA Part 139 ARFF nozzle-testing discharge locations and estimated volumes (1979–2019), and the date and documentation of the transition away from fluorinated AFFF discharges at Jackson Hole Airport."
+    },
+    {
+      "id": "tvwsd_uic_monitoring",
+      "title": "Teton Village WWTP Class V UIC Injectate & Downgradient Monitoring Well Lab Sheets",
+      "project": "fish_creek",
+      "priority": "high",
+      "agency": "WDEQ Water Quality Division / TVWSD",
+      "portal_url": "https://wydeq.nextrequest.com",
+      "portal_label": "WDEQ NextRequest (or TVWSD District Office)",
+      "identifiers": [
+        "Facility ID: WYS-039-042",
+        "WDEQ Class V UIC Permit #2024-0001 (and prior renewals)",
+        "Teton Village Water & Sewer District (7020 Rachel Way)"
+      ],
+      "what_to_ask": "Monthly/weekly injectate flow volumes, Total Nitrogen (NO₃-N, NH₃-N, TKN), chloride, and TDS lab results, plus semi-annual/quarterly downgradient compliance monitoring well results (2015–present) and the #2024-0001 renewal Statement of Basis.",
+      "model_impact": "In our Fish Creek 3D GPU model, TVWSD UIC accounts for 27.9% (~8,360 lb N/yr) of added West Bank groundwater nitrogen. Actual time-series flow and effluent TN concentrations replace steady permit-average assumptions and let us validate seasonal ski-season vs. summer injection spikes.",
+      "current_gap": "WDEQ does not publish routine Class V UIC self-monitoring lab sheets online; our model relies on permit fact-sheet averages and USGS SIR 2016-5160 / 2013-5117 synoptic snapshots.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies (Excel/CSV or PDF) of the current Class V UIC Permit #2024-0001 (and Statement of Basis), all injectate flow and water-quality self-monitoring reports (including NO3-N, NH3-N, TKN, Total Nitrogen, Chloride, TDS), and all downgradient groundwater monitoring well analytical reports from 2015 to present for Teton Village Water & Sewer District (WDEQ Facility ID WYS-039-042)."
+    },
+    {
+      "id": "apwsd_westbank_uic",
+      "title": "Aspens (APWSD), Evans MHP & Wilson Homestead Class V UIC Monitoring Reports",
+      "project": "fish_creek",
+      "priority": "high",
+      "agency": "WDEQ Water Quality Division / APWSD",
+      "portal_url": "https://wydeq.nextrequest.com",
+      "portal_label": "WDEQ NextRequest",
+      "identifiers": [
+        "Aspens Pines W&SD (APWSD) UIC Permit #15-370",
+        "Evans Mobile Home Court: WYS-039-072 / Permit #2024-0166",
+        "Wilson Homestead: Permit #2024-0114"
+      ],
+      "what_to_ask": "Permits, injection well locations/depths, monthly flow logs, and injectate + downgradient monitoring well nitrogen/coliform lab reports (2018–present) for all three smaller West Bank Class V UIC systems.",
+      "model_impact": "Verifies APWSD's small modeled share (1.1% of Fish Creek added N) and lets us add Evans MHP and Wilson Homestead as explicit point sources rather than lumping them into the distributed Wilson septic cluster.",
+      "current_gap": "Only draft permit public notices are posted on deq.wyoming.gov during 30-day comment windows; ongoing monitoring tables require a PRR.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies of active permits, Statements of Basis, and 2018–present injectate and downgradient groundwater monitoring reports (flow, Nitrate, Ammonia, TKN, Total Nitrogen, and E. coli/coliform) for three Teton County Class V UIC facilities: Aspens Pines Water & Sewer District (Permit #15-370), Evans Mobile Home Court (Facility WYS-039-072 / Permit #2024-0166), and Wilson Homestead (Permit #2024-0114)."
+    },
+    {
+      "id": "westbank_septic_golf_tcd",
+      "title": "Teton County Septic Permit Inventory (West Bank & Wilson) & Fish Creek Recent Synoptic Sampling",
+      "project": "fish_creek",
+      "priority": "medium",
+      "agency": "Teton County Engineering / Teton Conservation District",
+      "portal_url": "https://www.tetoncountywy.gov/",
+      "portal_label": "Teton County Engineering / TCD",
+      "identifiers": [
+        "Small Wastewater Facility (SWF) Permit GIS Layer",
+        "Wilson Sewer Project Phase I–IV Hookup Parcels",
+        "TCD Fish Creek Surface & Groundwater Monitoring (2018–2026)"
+      ],
+      "what_to_ask": "GIS export of active vs. decommissioned Small Wastewater Facility (septic) permits along WY-390, Fish Creek Rd, and Wilson (showing system type: conventional vs. enhanced nutrient-removal), plus post-2016 TCD/USGS Fish Creek nitrate & nitrogen-isotope data.",
+      "model_impact": "In our Fish Creek model, unsewered septic systems are the #1 nitrogen source (31.6%) and Wilson Phase IV sewer hookup drives the modeled -74% drop in impacted wells by 2036. Real parcel-level SWF locations replace our WSEO-well proxy for unsewered septic density.",
+      "current_gap": "Our model currently seeds unsewered septic loading using 900 unsewered domestic WSEO wells outside TVWSD/APWSD sewer boundaries rather than exact county septic permit polygons.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request a GIS/CSV export of Teton County Small Wastewater Facility (septic) permits in the West Bank / Wilson / Fish Creek watershed (T41N–T42N, R116W–R117W), including permit year, system classification (conventional vs. advanced treatment/Class V), active vs. abandoned/sewer-connected status, and parcel coordinates (personal owner names may be omitted)."
+    },
+    {
+      "id": "wwtp_gw_compliance_post2008",
+      "title": "Town of Jackson WWTP Lagoon Seepage & Compliance Wells #4–#8 / WGF #2–#3 (Post-2008 to Present)",
+      "project": "south_park",
+      "priority": "high",
+      "agency": "WDEQ Water Quality Division / Town of Jackson",
+      "portal_url": "https://wydeq.nextrequest.com",
+      "portal_label": "WDEQ NextRequest (ref: PRR #24-540)",
+      "identifiers": [
+        "Town of Jackson WWTP — WYPDES Permit WY0021458",
+        "WWTP Perimeter Compliance Wells #4, #5, #7, #8 & WGF Wells #2, #3",
+        "Prior Reference: WDEQ PRR #24-540 & 2024 WYPDES Renewal"
+      ],
+      "what_to_ask": "All post-2008 groundwater monitoring results from WWTP perimeter wells (#1–#8) and WGFD wells (#2–#3), lagoon water-balance / seepage engineering studies (Cells 1–5), and the Town's latest WWTP mechanical BNR / liner upgrade engineering master plan.",
+      "model_impact": "Our South Park 3D model calibrates lagoon seepage (~143,000 gpd at 20 mg/L NH₃-N) to the 2008 compliance-well dataset (0.40–7.75 mg/L NH₃-N) because monitoring lapsed in later permit cycles. Current sampling tells us whether seepage has worsened, stabilized, or partially sealed since 2008.",
+      "current_gap": "Historical monitoring requirements around the lagoons lapsed after 2008; public NetDMR records on EPA ECHO only track the surface-water UV outfall, not bottom seepage into the floodplain aquifer.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies of all groundwater monitoring well data (2008–present) for Town of Jackson WWTP compliance wells (#1 through #8) and adjacent Wyoming Game & Fish Department monitoring wells (#2 and #3), any lagoon seepage or water-balance studies for Lagoon Cells 1–5 under WYPDES Permit WY0021458, and any records responsive to or subsequent to WDEQ PRR #24-540."
+    },
+    {
+      "id": "pub_place_hwy89_sewer",
+      "title": "Pub Place / S. Hwy 89 Raw-Well Nitrate Series & Sewer Extension Engineering Design",
+      "project": "south_park",
+      "priority": "high",
+      "agency": "EPA Region 8 / Teton County / Town of Jackson",
+      "portal_url": "https://echo.epa.gov/",
+      "portal_label": "EPA Region 8 FOIA / Teton County PRR",
+      "identifiers": [
+        "Pub Place PWS: WY5601258 (4125 S. Pub Pl)",
+        "O Bar B: WY5601693 · Valley View: WY5601499 · Old West Cabins",
+        "South Hwy 89 / South Park Sewer Extension Project"
+      ],
+      "what_to_ask": "Raw (pre-treatment) vs. finished (post-treatment) quarterly nitrate lab results for Pub Place (WY5601258), O Bar B (WY5601693), and Valley View (WY5601499) from 2020–present, plus the parcel list and schedule for the S. Hwy 89 sewer hookup.",
+      "model_impact": "Separates raw aquifer trends (modeled at ~16.2–16.8 mg/L) from Pub Place's Aug 2025 treated tap water (3.3 mg/L), and gives exact sewer-connection dates to refine our 2027 recovery curve (currently predicting <10 mg/L in ~7 months and <3 mg/L in ~10 months after hookup).",
+      "current_gap": "Once a PWS installs point-of-entry nitrate treatment, compliance reports focus on finished water; raw-well tracking is needed to verify actual aquifer recovery.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request copies of all raw-source and entry-point nitrate (NO3-N) laboratory reports (2020–present) and any commercial septic inventory or sewer-extension engineering timelines covering the South Highway 89 corridor (Pub Place WY5601258, O Bar B WY5601693, Valley View Business Park WY5601499, and Old West Cabins) in Teton County."
+    },
+    {
+      "id": "teton_texaco_benzene_latest",
+      "title": "Teton Texaco / N. Cache St. Benzene Plume Monitoring & Mogul / Millward Dewatering Permits",
+      "project": "jackson_benzene",
+      "priority": "high",
+      "agency": "WDEQ Storage Tank Program & Water Quality Div.",
+      "portal_url": "https://wydeq.nextrequest.com",
+      "portal_label": "WDEQ NextRequest",
+      "identifiers": [
+        "Former Teton Texaco (417 N. Glenwood St. / 235 N. Cache St.)",
+        "Proposed Mogul Capital Site (N. Cache St.)",
+        "50 S. Millward St. & 175 N. Jackson St. Dewatering / LUST Files"
+      ],
+      "what_to_ask": "Most recent (2022–present) quarterly groundwater benzene/BTEX iso-concentration maps and monitoring-well lab tables for the Teton Texaco LUST site and 50 S. Millward, plus any Temporary Discharge Permits (WYPDES) for downtown excavation dewatering (pumping rates, GAC effluent sampling, and drawdown monitoring).",
+      "model_impact": "Updates our modeled 1,040 ppb smear-zone peak and 60-day aerobic half-life to the latest measured monitoring-well concentrations, and validates our 3D pumping drawdown and GAC influent predictions (273–436 ppb at 150–400 GPM).",
+      "current_gap": "Public news coverage cites peak historical benzene levels (~1,040 ppb) and qualitative dewatering debates without full recent monitoring-well contour tables or approved dewatering pumping schedules.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies of the most recent (2022–present) groundwater monitoring reports, benzene/BTEX analytical tables, and plume contour maps for the former Teton Texaco / 417 N. Glenwood St. / 235 N. Cache St. Storage Tank Program remediation site and the 50 S. Millward St. site in Jackson, WY, along with any active or proposed WYPDES temporary construction dewatering permits and GAC treatment monitoring data for downtown Jackson excavations."
+    },
+    {
+      "id": "town_wsk_voc_pumping",
+      "title": "Town of Jackson West Snow King & Elk Refuge Municipal Well VOC Sampling & Pumping Logs",
+      "project": "jackson_benzene",
+      "priority": "medium",
+      "agency": "Town of Jackson Public Works",
+      "portal_url": "https://www.jacksonwy.gov/",
+      "portal_label": "Town of Jackson Public Works PRR",
+      "identifiers": [
+        "West Snow King Municipal Well (WSEO P69746.0W)",
+        "Elk Refuge Municipal Wellfield",
+        "Town of Jackson PWS Consumer Confidence & VOC Lab Reports"
+      ],
+      "what_to_ask": "Monthly municipal pumping volumes (2020–present) and raw-well EPA Method 524.2 VOC (benzene/BTEX) lab reports with method detection limits for West Snow King and Elk Refuge wells.",
+      "model_impact": "In our benzene model, steady year-round municipal pumping (-538 gpm at West Snow King, -2,344 gpm at Elk Refuge) creates a conservative continuous-smear screening bound of 5.9–7.3 ppb at WSK, whereas actual Town tap water tests ND. Seasonal pumping schedules and raw-well detection limits let us refine capture-zone boundaries.",
+      "current_gap": "Annual Consumer Confidence Reports summarize detections only and omit non-detect reporting limits and monthly per-well pumping schedules.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies of monthly production pumping volumes (2020–present) and all EPA Method 524.2 Volatile Organic Compound (VOC / benzene) raw-water laboratory reports (including non-detects and method detection limits) for the Town of Jackson West Snow King Well (P69746.0W) and Elk Refuge wellfield."
+    },
+    {
+      "id": "wilson_gas_lust_closure",
+      "title": "Wilson Gas / Station 22 (5720 W. Hwy 22) LUST Remediation History & July 2024 Closure Letter",
+      "project": "wilson_gas",
+      "priority": "high",
+      "agency": "WDEQ Storage Tank Program (SHWD)",
+      "portal_url": "https://wydeq.nextrequest.com",
+      "portal_label": "WDEQ NextRequest",
+      "identifiers": [
+        "WDEQ Facility ID: 0-001098 (EPA WY0-001098)",
+        "Site Name: Wilson Gas / Station 22 (5720 W. Highway 22, Wilson)",
+        "LUST ID: WY-InProject140 · OS# 143 · Consultant: Terracon · Resolved: 2024-07-23"
+      ],
+      "what_to_ask": "The July 23, 2024 WDEQ No Further Action (NFA) / site-closure letter, Terracon's final groundwater monitoring report (benzene/BTEX/MTBE trends across site monitoring wells), soil excavation/remediation summary, and any institutional controls or residual contamination notices left on the property.",
+      "model_impact": "WDEQ's public spreadsheet confirms Facility 0-001098 was officially Resolved on July 23, 2024, but does not disclose historical plume extent toward the 57 private wells within 1,500 ft or whether any residual soil/groundwater limits remain in downtown Wilson's 3–7 ft shallow water table.",
+      "current_gap": "Public EPA UST Finder and WDEQ GIS layers show status and facility metadata only—no concentration histories, flow directions, or closure conditions.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies of the July 23, 2024 closure / No Further Action (NFA) letter, any institutional controls or residual contamination restrictions, and the final Terracon groundwater monitoring and remediation summary reports (including monitoring-well benzene/BTEX/MTBE tables and plume maps) for WDEQ Storage Tank Program Facility ID 0-001098 (Wilson Gas / Station 22, 5720 West Highway 22, Wilson, WY; OS# 143 / WY-InProject140)."
+    },
+    {
+      "id": "wilson_pws_voc_tests",
+      "title": "Downtown Wilson Transient PWS Sampling & Any Off-Site Well Testing Near 5720 W. Hwy 22",
+      "project": "wilson_gas",
+      "priority": "medium",
+      "agency": "WDEQ Storage Tank Program / EPA Region 8",
+      "portal_url": "https://wydeq.nextrequest.com",
+      "portal_label": "WDEQ NextRequest",
+      "identifiers": [
+        "Wilson Gas PWS: WY5601531 · Wilson Hardware: WY5601688",
+        "Nora's Fish Creek Inn: WY5600903 · Stagecoach Bar: WY5600523",
+        "WSEO Monitoring Wells P80146–P80148.0W, P99818.0W, P107442.0W"
+      ],
+      "what_to_ask": "Any receptor-survey or potable-well VOC (benzene/MTBE) sampling conducted by WDEQ or Terracon on neighboring downtown Wilson commercial/private wells during the Facility 0-001098 investigation.",
+      "model_impact": "Because transient public water systems (gas stations, bars, restaurants) aren't routinely required under SDWA to test for VOCs/benzene, WDEQ's receptor survey is the only public record confirming whether neighboring shallow wells were ever tested for petroleum.",
+      "current_gap": "Water Quality Portal contains only 4 public benzene samples within 2 miles of Wilson Gas (all ND); SDWIS shows only coliform/nitrate compliance for transient systems.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request copies of any domestic or commercial potable-well receptor surveys and off-site groundwater VOC (benzene/BTEX/MTBE) sampling results collected during investigation or closure of WDEQ Facility ID 0-001098 (Wilson Gas / Station 22, 5720 W. Highway 22, Wilson, WY), with private homeowner PII redacted as needed."
+    },
+    {
+      "id": "ecoli_sept2026_incident",
+      "title": "Town of Jackson Sept 2026 E. coli Boil-Water Advisory Distribution Samples & Pressure Logs",
+      "project": "ecoli",
+      "priority": "high",
+      "agency": "Town of Jackson Public Works / EPA Region 8",
+      "portal_url": "https://www.jacksonwy.gov/",
+      "portal_label": "Town of Jackson PRR / EPA Region 8",
+      "identifiers": [
+        "Town of Jackson Water System — September 2026 Boil-Water Advisory",
+        "RTCR Level 2 Assessment & Source-Well vs. Distribution Sample Logs",
+        "SCADA Pressure-Transient & Tank-Inspection Records"
+      ],
+      "what_to_ask": "The Revised Total Coliform Rule (RTCR) Level 2 Assessment report, exact sample locations/timestamps for positive vs. negative total coliform and E. coli hits (raw source wells vs. distribution taps vs. storage tanks), chlorine residual readings, and SCADA pressure-drop logs during the week preceding the advisory.",
+      "model_impact": "Directly tests our E. coli incident model's hypothesis (localized distribution/storage-tank intrusion or cross-connection vs. raw-aquifer breakthrough) by showing whether source wells stayed 100% clean while specific pressure zones tested positive.",
+      "current_gap": "Public press releases during boil-water advisories give city-wide summaries without raw-well vs. distribution-zone sample tables or the final RTCR Level 2 root-cause report.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies of the EPA Revised Total Coliform Rule (RTCR) Level 2 Assessment, all source-well and distribution-system Total Coliform / E. coli laboratory results, free chlorine residual logs, and any storage-tank inspection or SCADA pressure-transient findings associated with the September 2026 Town of Jackson boil-water advisory."
+    },
+    {
+      "id": "wseo_lithologic_logs",
+      "title": "WSEO Full Driller Lithologic Logs & Aquifer Tests for Deep & Terrace Wells",
+      "project": "subsurface",
+      "priority": "medium",
+      "agency": "Wyoming State Engineer's Office (WSEO)",
+      "portal_url": "https://seo.wyo.gov/",
+      "portal_label": "WSEO e-Permit / Ground Water Div.",
+      "identifiers": [
+        "WSEO Statement of Completion (UW-6) & Well Logs",
+        "Deep Wilson / West Bank / South Park Terrace Wells (>250 ft)",
+        "Pumping / Specific-Capacity Tests in Snake River Alluvium & Glacial Till"
+      ],
+      "what_to_ask": "Scanned/tabular UW-6 Statement of Completion lithologic logs (clay lenses, gravel intervals, bedrock contacts, and drawdown/specific-capacity pump tests) for key wells in Wilson, Fish Creek, South Park, and the Snake River corridor.",
+      "model_impact": "Improves the vertical layering (clay confining beds vs. open gravel channels) in our 6-layer 3D groundwater model and cross-sections—especially where clay aquitards control vertical PFAS migration under the Snake River and ammonia pooling beneath glacial benches.",
+      "current_gap": "Public WSEO GIS downloads provide total depth, static water level, and main water-bearing zone top/bottom, but omit the full foot-by-foot driller lithology descriptions and drawdown pump-test curves.",
+      "draft_request": "Pursuant to the Wyoming Public Records Act (W.S. § 16-4-201 et seq.), I request electronic copies of the UW-6 Statements of Completion and driller lithologic / pump-test logs for permitted groundwater wells deeper than 200 feet in T40N–T42N, R116W–R117W (Teton County), or bulk access instructions for downloading the corresponding WSEO e-Permit PDF scans."
+    },
+    {
+      "id": "tcd_private_well_chem",
+      "title": "Teton Conservation District Anonymized Private Well Water-Quality Dataset (Countywide)",
+      "project": "subsurface",
+      "priority": "medium",
+      "agency": "Teton Conservation District (TCD)",
+      "portal_url": "https://www.tetonconservation.org/",
+      "portal_label": "Teton Conservation District",
+      "identifiers": [
+        "TCD Domestic Well Water Testing Program",
+        "USGS / TCD Teton County Groundwater Quality Baseline",
+        "Aggregated / Grid-Anonymized Nitrate, Arsenic, Uranium, Chloride & Hardness"
+      ],
+      "what_to_ask": "Section- or sub-basin-anonymized summary tables (no personal addresses or homeowner names) from TCD's private well water-testing program covering nitrate, chloride, arsenic, uranium, iron/manganese, hardness, and coliform detection rates by sub-area.",
+      "model_impact": "Provides hundreds of real private-well calibration points (like the 6185 Burcher Rd Tap Score report at 0.146 mg/L NO₃-N) across Wilson, Hoback, South Park, and West Bank to verify ambient background vs. human-impacted zones without exposing private homeowner PII.",
+      "current_gap": "Individual homeowner Tap Score / lab reports are private unless shared voluntarily; countywide TCD summaries are published intermittently in reports rather than machine-readable CSV tables.",
+      "draft_request": "Hello Teton Conservation District Water Resources team — I am working on open public groundwater visualizations for Jackson Hole and would like to ask whether TCD has an anonymized (section- or sub-area-level, with all homeowner PII removed) summary dataset of domestic well testing results (nitrate, chloride, arsenic, uranium, hardness, and bacteria) from your groundwater monitoring and well-testing programs that can be shared for public educational calibration."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "generated_at": "2026-12-08T19:46:00Z",
+  "title": "Town of Jackson September 2026 E. coli Boil Water Advisory",
+  "subtitle": "How an idle municipal well on the National Elk Refuge triggered a 44-hour EPA Ground Water Rule boil advisory — while chlorinated town distribution water remained safe with zero confirmed illnesses.",
+  "pwsid": "WY5600213",
+  "population_served": 24760,
+  "advisory_duration_hours": 44,
+  "confirmed_illnesses": 0,
+  "affected_systems": [
+    "Town of Jackson (WY5600213)",
+    "Saddle Butte subdivision",
+    "3 Creek Ranch",
+    "Boyles Hill Rd connections",
+    "Jackson Hole High School & TCSD #1"
+  ],
+  "wellfield_note": "Town of Jackson public announcements identified the source as an untreated municipal production well on the National Elk Refuge that had been sitting idle for roughly two weeks prior to triggered sampling, without publicly naming the individual WSEO permit number. The table below lists the verified WSEO municipal groundwater permits in the Elk Refuge wellfield (plus the West Snow King comparison well) from the local WSGS/WSEO registry.",
+  "wellfield_center": [-110.7449, 43.4815],
+  "wellfield_permits": [
+    {
+      "wr_number": "P1385.0W",
+      "location": "Near Elk Refuge Rd, Jackson (T41N R116W S27 SE/SE)",
+      "status": "Fully Adjudicated",
+      "uses": "MUN_GW",
+      "depth_ft": 201,
+      "swl_ft": 54.5,
+      "yield_gpm": 950,
+      "water_zone_ft": "50–160",
+      "ground_elev_ft": 6275.0,
+      "water_elev_ft": 6220.5,
+      "rock_unit": "Qf",
+      "rock_unit_name": "Alluvial-fan deposits",
+      "priority_date": "1964-12-18",
+      "lon": -110.7449,
+      "lat": 43.48152
+    },
+    {
+      "wr_number": "P1386.0W",
+      "location": "Near Elk Refuge Rd, Jackson (T41N R116W S27 SE/SE)",
+      "status": "Fully Adjudicated",
+      "uses": "MUN_GW",
+      "depth_ft": 202,
+      "swl_ft": 38.34,
+      "yield_gpm": 700,
+      "water_zone_ft": "60–165",
+      "ground_elev_ft": 6275.0,
+      "water_elev_ft": 6236.7,
+      "rock_unit": "Qf",
+      "rock_unit_name": "Alluvial-fan deposits",
+      "priority_date": "1964-12-18",
+      "lon": -110.7449,
+      "lat": 43.48152
+    },
+    {
+      "wr_number": "P2055.0W",
+      "location": "Near Elk Refuge Rd, Jackson (T41N R116W S27 SE/SE)",
+      "status": "Fully Adjudicated",
+      "uses": "MUN_GW",
+      "depth_ft": 202,
+      "swl_ft": 38.34,
+      "yield_gpm": 950,
+      "water_zone_ft": "60–165",
+      "ground_elev_ft": 6275.0,
+      "water_elev_ft": 6236.7,
+      "rock_unit": "Qf",
+      "rock_unit_name": "Alluvial-fan deposits",
+      "priority_date": "1967-07-06",
+      "lon": -110.7449,
+      "lat": 43.48152
+    },
+    {
+      "wr_number": "P1945.0W",
+      "location": "Near Elk Refuge Rd, Jackson (T41N R116W S27 NE/SE)",
+      "status": "Fully Adjudicated",
+      "uses": "MUN_GW",
+      "depth_ft": 200,
+      "swl_ft": 27.0,
+      "yield_gpm": 700,
+      "water_zone_ft": "75–95",
+      "ground_elev_ft": 6252.0,
+      "water_elev_ft": 6225.0,
+      "rock_unit": "Qf",
+      "rock_unit_name": "Alluvial-fan deposits",
+      "priority_date": "1967-04-04",
+      "lon": -110.74496,
+      "lat": 43.48516
+    },
+    {
+      "wr_number": "P44486.0W",
+      "location": "625 E Broadway Ave, Jackson (T41N R116W S27 SW/SE)",
+      "status": "Abandoned",
+      "uses": "MUN_GW",
+      "depth_ft": 245,
+      "swl_ft": 44.0,
+      "yield_gpm": 2500,
+      "water_zone_ft": "63–190",
+      "ground_elev_ft": 6266.9,
+      "water_elev_ft": 6222.9,
+      "rock_unit": "Qf",
+      "rock_unit_name": "Alluvial-fan deposits",
+      "priority_date": "1977-11-30",
+      "lon": -110.7499,
+      "lat": 43.48151
+    },
+    {
+      "wr_number": "P69746.0W",
+      "location": "W Snow King Ave, Jackson (comparison well, T41N R116W S33 SE/NW)",
+      "status": "Fully Adjudicated",
+      "uses": "MUN_GW",
+      "depth_ft": 148,
+      "swl_ft": 5.0,
+      "yield_gpm": 2500,
+      "water_zone_ft": "82–147",
+      "ground_elev_ft": 6180.7,
+      "water_elev_ft": 6175.7,
+      "rock_unit": "Qfp",
+      "rock_unit_name": "Flood-plain deposits",
+      "priority_date": "1985-04-05",
+      "lon": -110.77492,
+      "lat": 43.47435
+    }
+  ],
+  "timeline": [
+    {
+      "date": "Mon Sep 21, 2026",
+      "phase": "Routine RTCR Sampling",
+      "title": "Routine distribution sample collected",
+      "detail": "Town of Jackson water utility collects routine Revised Total Coliform Rule (RTCR) compliance samples across the PWSID WY5600213 distribution network.",
+      "source": "Town of Jackson / EPA Region 8"
+    },
+    {
+      "date": "Tue Sep 22, 2026",
+      "phase": "GWR Triggered Source Sampling",
+      "title": "Total coliform flagged; raw source well sampling triggered",
+      "detail": "A routine distribution sample flags positive for total coliform, triggering mandatory EPA Ground Water Rule (40 CFR 141.402) raw-water sampling at municipal source wells—upstream of chlorination—within 24 hours.",
+      "source": "EPA Region 8 Ground Water Rule"
+    },
+    {
+      "date": "Wed Sep 23, 2026",
+      "phase": "Raw Wellhead Positive",
+      "title": "Idle Elk Refuge well raw sample confirms E. coli; repeat sampling begins",
+      "detail": "Follow-up repeat distribution sampling begins across town while a raw source sample drawn from an Elk Refuge municipal well that had sat idle for roughly two weeks tests positive for E. coli.",
+      "source": "Town of Jackson / Wyoming Public Media / Buckrail"
+    },
+    {
+      "date": "Thu Sep 24, 2026 (~5:00 PM)",
+      "phase": "Tier 1 Boil Water Advisory",
+      "title": "Mandatory Boil Water Advisory issued; TCSD #1 cancels Friday classes",
+      "detail": "Following EPA Region 8 Tier 1 notification requirements (40 CFR 141.403), the Town of Jackson issues a mandatory Boil Water Advisory for ~24,760 residents and connected systems (Saddle Butte, 3 Creek Ranch, Boyles Hill Rd). Teton County School District #1 cancels Friday, Sep 25 classes across district schools including Jackson Hole High School.",
+      "source": "Town of Jackson / KHOL / Buckrail"
+    },
+    {
+      "date": "Fri Sep 25, 2026",
+      "phase": "Isolation & Clean Repeats",
+      "title": "Well isolated offline; repeat well & distribution tests return clean",
+      "detail": "The affected Elk Refuge well remains isolated offline. Repeat distribution samples and flushed wellhead tests return non-detect for E. coli, with maintained free chlorine residual and zero confirmed waterborne illnesses.",
+      "source": "Town of Jackson / EPA Region 8"
+    },
+    {
+      "date": "Sat Sep 26, 2026 (afternoon, ~44 h)",
+      "phase": "Advisory Lifted",
+      "title": "EPA Region 8 and Town lift Boil Water Advisory",
+      "detail": "After consecutive clean distribution and confirmation tests, EPA Region 8 and the Town of Jackson lift the Boil Water Advisory approximately 44 hours after issuance. The idle Elk Refuge well is kept offline for mechanical, casing-seal, and sanitary inspection.",
+      "source": "Town of Jackson / Buckrail / Wyoming Public Media"
+    }
+  ],
+  "caveats": [
+    "Screening-level mechanistic model: This interactive explainer uses analytical hydrogeologic equations (Theis drawdown superposition, exponential bore-column purge washout, first-order vadose/saturated filtration and die-off, and Chick–Watson chlorine CT) parameterized to published USGS WRI 95-4204 values and WSEO Elk Refuge well logs (Qf alluvial-fan gravel, ~201 ft deep, ~40 ft SWL). It is not a substitute for an official EPA Region 8 / Town of Jackson sanitary survey or well-camera inspection.",
+    "Specific well permit not publicly disclosed: Town releases described an untreated municipal well on the National Elk Refuge idle for roughly two weeks, without naming the exact WSEO permit number (e.g., P1385.0W vs. P1386.0W vs. P2055.0W).",
+    "Site-specific inspection still required: While wellbore stagnation + raw-tap sampling explains all five observed September 2026 facts quantitatively, ruling out a localized casing crack, annular-seal bypass, vent/screen entry, or sample-tap biofilm permanently requires physical downhole video inspection, pump-purge validation, and repeat raw-water confirmation before returning the well to service.",
+    "Active GWUDI remains a physical risk if high-yield shallow wells pump near streams: Moving the sliders to 0 days idle, 2,500 gpm, and 125 ft creek distance demonstrates that sustained heavy drawdown near Flat Creek can induce rapid creek-to-well seepage—which is why EPA/WDEQ GWUDI screening and continuous disinfection remain essential."
+  ],
+  "sources": [
+    {
+      "title": "Town of Jackson — Municipal Water Quality & Boil Water Advisory Notices (PWSID WY5600213)",
+      "publisher": "Town of Jackson",
+      "url": "https://www.jacksonwy.gov/"
+    },
+    {
+      "title": "EPA Ground Water Rule (40 CFR 141.402–141.403) & Revised Total Coliform Rule (RTCR)",
+      "publisher": "U.S. EPA Region 8",
+      "url": "https://www.epa.gov/dwreginfo/ground-water-rule"
+    },
+    {
+      "title": "USGS Water-Resources Investigations Report 95-4204 — Ground-Water Resources of Teton County, Wyoming",
+      "publisher": "U.S. Geological Survey",
+      "url": "https://pubs.usgs.gov/wri/1995/4204/report.pdf"
+    },
+    {
+      "title": "Wyoming State Engineer's Office (WSEO) / WSGS Groundwater Permit Database (P1385.0W–P69746.0W)",
+      "publisher": "Wyoming SEO / WSGS",
+      "url": "https://seoweb.wyo.gov/"
+    },
+    {
+      "title": "September 2026 Jackson Boil Water Advisory Reporting (Sep 24–26, 2026)",
+      "publisher": "Wyoming Public Media · Buckrail · KHOL 89.1 FM",
+      "url": "https://www.wyomingpublicmedia.org/"
+    }
+  ]
+}

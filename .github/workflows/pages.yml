@@ -1,4 +1,4 @@
-name: Deploy Static Preview to GitHub Pages
+name: Deploy Full Site to GitHub Pages
 
 on:
   push:
@@ -21,11 +21,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Stage static web app (code & explainer)
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Export self-contained static bundle (static + data + media + unpacked MVT tiles)
         run: |
-          mkdir -p _site
-          cp -r static/* _site/
-          rm -rf _site/media
+          python3 scripts/export_static_bundle.py --out _site
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

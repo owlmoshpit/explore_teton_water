@@ -98,7 +98,7 @@ function renderArchSvg(optionId, bucketName, region) {
         <text x="632" y="53" text-anchor="middle" font-size="8" font-family="ui-monospace, monospace" fill="#2c5d7c">${esc(host)}</text>
         <line x1="512" y1="62" x2="752" y2="62" stroke="#d8d5cd" stroke-width="1"></line>
         <text x="514" y="79" font-size="9.8" fill="#1d2320">• /water/index.html, *.js, *.css</text>
-        <text x="514" y="95" font-size="9.8" fill="#1d2320">• /water/data/*.json, flow_field.bin</text>
+        <text x="514" y="95" font-size="9.8" fill="#1d2320">• /water/data/*.json, VPL1 + 6× VPH2 plumes</text>
         <text x="514" y="111" font-size="9.8" fill="#1d2320">• /water/tiles/geology/{z}/{x}/{y}.pbf (gzip)</text>
         <text x="514" y="127" font-size="9.8" fill="#1d2320">• /water/media/*.mp4, *.gif (HTTP Range)</text>
         <text x="514" y="142" font-size="9.2" fill="#5a625e">Updated via single aws s3 / rclone sync</text>
@@ -578,6 +578,10 @@ export function renderDeployPage(containerEl, manifest) {
           </tfoot>
         </table>
       </div>
+
+      <p class="micro-note" style="margin-top:8px;">
+        <strong>Two-tier plume binary optimization (VPL1 + VPH2):</strong> The 2026 Today snapshot (<span class="mono">data/valley_plumes_2026_init.bin</span>, 452 KB raw) stays full-resolution <span class="mono">360&times;480</span> 8-bit across all 4 depth horizons, while the 6 lazy-loaded 1915–2036 history files (<span class="mono">data/plumes/hist_*.bin</span>) use the compact <span class="mono">VPH2</span> format (~3.7 MB raw / ~1.7 MB gzip total across all 6 species, down ~6&times; raw / ~10&times; gzip from 23.3 MB VPH1) with anchored 4-bit nibble-RLE so tablet JS memory stays well under 10 MB.
+      </p>
 
       <p class="micro-note" style="margin-top:8px;">
         <strong>Object-count note:</strong> ${esc(tileCountStr)} tiny <span class="mono">.pbf</span> tiles (${esc(tileBytesStr)} total) sit well within DigitalOcean Spaces limits (millions of objects per bucket) and cost ~$0.00/mo on an existing $5 Spaces plan. If you ever prefer a single archive object instead of ${esc(tileCountStr)} files, the same tiles can be converted to a single <span class="mono">geology.pmtiles</span> file (~11.5 MiB) read via HTTP Range requests using the 12 KB <span class="mono">pmtiles</span> library.

@@ -291,8 +291,20 @@ export function createGeologyTileLayer({
         if (!resp.ok) {
           throw new Error(`Tile HTTP ${resp.status} for ${url}`);
         }
-        return resp.arrayBuffer().then((buf) => {
-          const decoded = decodeGeologyTile(buf);
+        return resp.arrayBuffer().then(async (buf) => {
+          let raw = buf;
+          const head = new Uint8Array(buf, 0, Math.min(2, buf.byteLength));
+          if (
+            head.length >= 2 &&
+            head[0] === 0x1f &&
+            head[1] === 0x8b &&
+            typeof DecompressionStream !== "undefined"
+          ) {
+            raw = await new Response(
+              new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))
+            ).arrayBuffer();
+          }
+          const decoded = decodeGeologyTile(raw);
           cacheSet(key, decoded);
           return decoded;
         });
