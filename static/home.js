@@ -153,6 +153,36 @@ function ensureHomeStyles() {
       aspect-ratio: 16 / 10;
       overflow: hidden;
     }
+    :where(.home-story-media.is-missing) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      background: #efede7;
+    }
+    :where(.home-story-missing-note) {
+      font-size: 11.8px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      max-width: 28ch;
+    }
+    :where(.home-preview-banner) {
+      margin: 0 0 18px 0;
+      padding: 11px 14px;
+      background: #f5f2ea;
+      border: 1px solid rgba(158, 107, 36, 0.32);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      font-size: 12.6px;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
     :where(.home-story-img) {
       display: block;
       width: 100%;
@@ -416,7 +446,7 @@ function extractSummaryMetrics(summary) {
 
 export function renderHomePage(
   rootEl,
-  { summary = null, onOpenExplore = null, onOpenPost = null, onOpenWiki = null } = {}
+  { summary = null, dataUnavailable = false, onOpenExplore = null, onOpenPost = null, onOpenWiki = null } = {}
 ) {
   if (!rootEl) return;
   ensureHomeStyles();
@@ -483,6 +513,19 @@ export function renderHomePage(
           </button>
         </div>
       </header>
+
+      ${
+        dataUnavailable
+          ? `<div class="home-preview-banner" role="status">
+              <div>
+                <strong>Static code preview:</strong> Large 3D plume binaries (<code>data/</code>) and story videos (<code>static/media/</code>) are excluded from this GitHub repository. The <strong>How the Model Works</strong> explainer and 3D methodology work in full here.
+              </div>
+              <button type="button" class="btn-action btn-action-sm" data-home-wiki="how-it-works">
+                Read How the Model Works →
+              </button>
+            </div>`
+          : ""
+      }
 
       <section class="home-kpi-strip num" aria-label="Atlas key figures">
         <div class="home-kpi-card">
@@ -578,10 +621,17 @@ export function renderHomePage(
     </div>
   `;
 
-  // Graceful image fallback
+  // Graceful image fallback (replaces missing media/*.png cleanly on code-only GitHub Pages preview)
   rootEl.querySelectorAll(".home-story-img").forEach((img) => {
     img.addEventListener("error", () => {
-      img.style.opacity = "0";
+      const wrap = img.closest(".home-story-media");
+      if (!wrap || wrap.classList.contains("is-missing")) return;
+      wrap.classList.add("is-missing");
+      img.remove();
+      const note = document.createElement("div");
+      note.className = "home-story-missing-note";
+      note.textContent = "Preview image hosted with the static media bundle (excluded from GitHub code preview).";
+      wrap.appendChild(note);
     });
   });
 

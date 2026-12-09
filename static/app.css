@@ -956,6 +956,41 @@ summary:focus-visible {
   padding: 0.5px 4px;
 }
 
+/* Clean notice on #explore when data/ binaries are absent (e.g. GitHub Pages code-only preview) */
+.map-data-notice {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 860;
+  width: min(92%, 640px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  background: rgba(247, 246, 242, 0.96);
+  border: 1px solid rgba(158, 107, 36, 0.38);
+  border-left: 4px solid var(--amber);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 14px rgba(20, 24, 28, 0.14);
+  font-size: 12.2px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.map-data-notice-text {
+  flex: 1 1 280px;
+}
+
+.map-data-notice-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
 /* ============================================================
    Right Inspector Panel (360px desktop)
    ============================================================ */

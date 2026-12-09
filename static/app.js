@@ -1094,7 +1094,9 @@ function init() {
       })
       .catch((err) => {
         console.warn("[app] Failed to initialize valley plumes:", err);
-        showToast("Unable to load 112-year contaminant plumes.");
+        markDataUnavailable();
+        const statsEl = $("valley-year-stats");
+        if (statsEl) statsEl.textContent = "Datasets not hosted on this preview · see How the Model Works";
       });
 
     // 2. Verified Contamination Source Pins
@@ -1124,6 +1126,7 @@ function init() {
     verifiedSources.load().catch((err) => {
       console.warn("[app] Failed to load verified sources:", err);
       if (countEls.verifiedSources) countEls.verifiedSources.textContent = "—";
+      markDataUnavailable();
     });
 
     // 3. Cursor & tap concentration readout on Leaflet map
@@ -1841,12 +1844,58 @@ function init() {
 
   let homeRendered = false;
   let homeSummaryRequested = false;
+  let dataUnavailable = false;
+  let mapDataNoticeEl = null;
+
+  function showMapDataNotice() {
+    const stage = $("map-stage");
+    if (!stage || mapDataNoticeEl) return;
+    const el = document.createElement("div");
+    el.className = "map-data-notice";
+    el.setAttribute("role", "status");
+    el.innerHTML = `
+      <div class="map-data-notice-text">
+        <strong>Model datasets not hosted on this code preview.</strong>
+        Large 3D plume binaries (<code>data/</code>) are excluded from GitHub; basemap and town labels work here, and the full explainer is available offline.
+      </div>
+      <div class="map-data-notice-actions">
+        <button type="button" class="btn-action btn-action-sm" data-notice-hiw="1">How the Model Works →</button>
+        <button type="button" class="btn-link" data-notice-close="1" aria-label="Dismiss notice">Dismiss</button>
+      </div>
+    `;
+    el.addEventListener("click", (ev) => {
+      if (ev.target.closest?.("[data-notice-hiw]")) {
+        setActiveView("wiki", { wikiSection: "how-it-works", updateHash: true });
+      } else if (ev.target.closest?.("[data-notice-close]")) {
+        el.remove();
+        mapDataNoticeEl = null;
+      }
+    });
+    stage.appendChild(el);
+    mapDataNoticeEl = el;
+  }
+
+  function markDataUnavailable() {
+    if (dataUnavailable) return;
+    dataUnavailable = true;
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.dataUnavailable = "1";
+    }
+    if (homeRendered) renderHomeWithSummary();
+    const statsEl = $("valley-year-stats");
+    if (statsEl && /Loading 112-year/i.test(statsEl.textContent || "")) {
+      statsEl.textContent = "Datasets not hosted on this preview · see How the Model Works";
+    }
+    if (currentView === "explore") showMapDataNotice();
+  }
+
   function renderHomeWithSummary() {
     renderHomePage($("home-root"), {
       summary: valleySummaryCache,
+      dataUnavailable,
       onOpenExplore: (opts) => openExplore(opts),
       onOpenPost: (slug) => setActiveView("posts", { postSlug: slug || "all", updateHash: true }),
-      onOpenWiki: (sec) => setActiveView("wiki", { wikiSection: sec || "briefing", updateHash: true }),
+      onOpenWiki: (sec) => setActiveView("wiki", { wikiSection: sec || "how-it-works", updateHash: true }),
     });
   }
   function ensureHomeRendered() {
@@ -1863,7 +1912,9 @@ function init() {
             renderHomeWithSummary();
           }
         })
-        .catch(() => null);
+        .catch(() => {
+          markDataUnavailable();
+        });
     }
   }
 
@@ -1876,6 +1927,7 @@ function init() {
     loadGpuSouthPark,
     loadGpuJacksonBenzene,
     onOpenExplore: (opts) => openExplore(opts),
+    onOpenWiki: (sec) => setActiveView("wiki", { wikiSection: sec || "how-it-works", updateHash: true }),
     onPostChange: (slug) => {
       const nextHash = slug && slug !== "all" ? `#posts/${encodeURIComponent(slug)}` : "#posts";
       if (window.location.hash !== nextHash) {
@@ -1965,6 +2017,7 @@ function init() {
       ensureHomeRendered();
     } else if (isExplore) {
       ensureExplorerInitialized();
+      if (dataUnavailable) showMapDataNotice();
       requestAnimationFrame(() => {
         waterMap?.invalidateSize();
         mapFlowOverlay?.setActive(true);
@@ -2029,18 +2082,27 @@ function init() {
     }
   });
 
-  // Boot initial route (default: #home — zero map tiles or .bin files fetched until #explore!)
+  // Boot initial route (default: #home when data/ exists; auto-route bare URL to #wiki/how-it-works on code-only preview)
+  const hadInitialHash = Boolean(window.location.hash);
   const initialRoute = parseHashRoute();
   if (initialRoute.view === "explore" && initialRoute.scenarioId) {
     openExplore({ scenarioId: initialRoute.scenarioId });
   } else {
     setActiveView(initialRoute.view, {
-      updateHash: Boolean(window.location.hash),
+      updateHash: hadInitialHash,
       postSlug: initialRoute.postSlug || null,
       wikiSection: initialRoute.wikiSection || null,
       openTransect: Boolean(initialRoute.openTransect),
       open3d: Boolean(initialRoute.open3d),
     });
+    if (!hadInitialHash && initialRoute.view === "home") {
+      loadValleySummary().catch(() => {
+        markDataUnavailable();
+        if (currentView === "home" && !window.location.hash) {
+          setActiveView("wiki", { wikiSection: "how-it-works", updateHash: true });
+        }
+      });
+    }
   }
 }
 

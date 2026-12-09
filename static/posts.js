@@ -676,6 +676,7 @@ export function createPostsView(
     loadGpuSouthPark = null,
     loadGpuJacksonBenzene = null,
     onOpenExplore = null,
+    onOpenWiki = null,
     onPostChange = null,
   } = {}
 ) {
@@ -791,7 +792,17 @@ export function createPostsView(
         state.loadedDetails.add(slug);
       }
     } catch (err) {
-      mountEl.innerHTML = `<p class="briefing-p">Unable to load technical breakdown (${esc(err?.message || "unknown error")}).</p>`;
+      mountEl.innerHTML = `
+        <div class="card-flat" style="padding:12px 14px;border-left:3px solid var(--amber);">
+          <p class="briefing-p" style="margin:0 0 8px 0;">
+            <strong>Technical breakdown data not hosted on this preview.</strong>
+            Generated calibration JSONs (<code>data/</code>) are excluded from the GitHub code repository.
+          </p>
+          <button type="button" class="btn-action btn-action-sm" data-post-wiki="how-it-works">
+            Read How the Model Works →
+          </button>
+        </div>
+      `;
     } finally {
       state.loadingDetails.delete(slug);
     }
@@ -890,6 +901,12 @@ export function createPostsView(
         return;
       }
 
+      const wikiBtn = ev.target.closest?.("[data-post-wiki]");
+      if (wikiBtn && typeof onOpenWiki === "function") {
+        onOpenWiki(wikiBtn.getAttribute("data-post-wiki") || "how-it-works");
+        return;
+      }
+
       const openEcoliBtn = ev.target.closest?.("[data-open-ecoli-details]");
       if (openEcoliBtn) {
         const det = rootEl.querySelector('details[data-post-details="ecoli"]');
@@ -899,6 +916,29 @@ export function createPostsView(
           det.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
         }
       }
+    });
+
+    // Graceful fallback when static/media/*.mp4 is excluded (e.g. GitHub Pages code-only preview)
+    rootEl.querySelectorAll(".post-media-col video").forEach((vid) => {
+      const showMediaMissing = () => {
+        const col = vid.closest(".post-media-col");
+        if (!col || col.dataset.mediaFallback === "1") return;
+        col.dataset.mediaFallback = "1";
+        col.innerHTML = `
+          <div class="card-flat" style="padding:18px 16px;border-left:4px solid var(--amber);background:#f5f2ea;">
+            <p class="doc-kicker" style="margin:0 0 4px 0;color:var(--amber);">Static Code Preview</p>
+            <p class="briefing-p" style="margin:0 0 10px 0;font-size:12.6px;">
+              Rendered story animations (<code>static/media/</code>) are excluded from the GitHub repository to keep it lightweight.
+              Read the full model physics, diagrams, and pollutant calibration data in the explainer.
+            </p>
+            <button type="button" class="btn-action btn-action-sm" data-post-wiki="how-it-works">
+              Read How the Model Works →
+            </button>
+          </div>
+        `;
+      };
+      vid.addEventListener("error", showMediaMissing);
+      vid.querySelectorAll("source").forEach((src) => src.addEventListener("error", showMediaMissing));
     });
 
     rootEl.querySelectorAll("details[data-post-details]").forEach((det) => {
