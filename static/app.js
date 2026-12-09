@@ -1071,6 +1071,76 @@ function init() {
       },
     });
 
+    // 0. Explorer Data Loading Gate — hold interaction until plumes, sources & wells finish loading
+    const exploreViewEl = views.explore;
+    const mapStageEl = $("map-stage");
+    let loadingGateEl = null;
+    const gateSteps = { plumes: "pending", sources: "pending", wells: "pending" };
+    let gateDismissed = false;
+
+    function renderLoadingGate() {
+      if (!loadingGateEl) return;
+      const doneCount = Object.values(gateSteps).filter((s) => s === "done" || s === "error").length;
+      const pct = Math.round((doneCount / 3) * 100);
+      const iconFor = (st) => (st === "done" ? "✓" : st === "error" ? "!" : "…");
+      const clsFor = (st) => (st === "done" ? "is-done" : st === "error" ? "is-err" : "is-wait");
+      const bar = loadingGateEl.querySelector(".elg-bar-fill");
+      if (bar) bar.style.width = `${Math.max(12, pct)}%`;
+      for (const [k, st] of Object.entries(gateSteps)) {
+        const row = loadingGateEl.querySelector(`[data-elg-step="${k}"]`);
+        if (row) {
+          row.className = `elg-step ${clsFor(st)}`;
+          const badge = row.querySelector(".elg-badge");
+          if (badge) badge.textContent = iconFor(st);
+        }
+      }
+    }
+
+    function dismissLoadingGate() {
+      if (gateDismissed) return;
+      gateDismissed = true;
+      exploreViewEl?.classList.remove("is-loading-data");
+      if (loadingGateEl) {
+        const el = loadingGateEl;
+        el.classList.add("is-fading");
+        loadingGateEl = null;
+        setTimeout(() => el.remove(), 220);
+      }
+      waterMap?.invalidateSize();
+    }
+
+    function markGateStep(key, status) {
+      gateSteps[key] = status;
+      renderLoadingGate();
+      const allDone = Object.values(gateSteps).every((s) => s === "done" || s === "error");
+      if (allDone) {
+        requestAnimationFrame(() => dismissLoadingGate());
+      }
+    }
+
+    if (mapStageEl) {
+      exploreViewEl?.classList.add("is-loading-data");
+      loadingGateEl = document.createElement("div");
+      loadingGateEl.className = "explorer-loading-gate";
+      loadingGateEl.setAttribute("role", "status");
+      loadingGateEl.setAttribute("aria-live", "polite");
+      loadingGateEl.innerHTML = `
+        <div class="elg-card">
+          <p class="elg-kicker">Teton County Water Explorer</p>
+          <h3 class="elg-title">Loading 3D Groundwater Model &amp; Agency Data</h3>
+          <div class="elg-bar"><div class="elg-bar-fill" style="width:12%"></div></div>
+          <ul class="elg-steps">
+            <li class="elg-step is-wait" data-elg-step="plumes"><span class="elg-badge">…</span><span>3D Contaminant Plumes (1915–2026)</span></li>
+            <li class="elg-step is-wait" data-elg-step="sources"><span class="elg-badge">…</span><span>Verified Source Sites (WDEQ / EPA)</span></li>
+            <li class="elg-step is-wait" data-elg-step="wells"><span class="elg-badge">…</span><span>WSEO Wells &amp; Water Quality Stations</span></li>
+          </ul>
+        </div>
+      `;
+      mapStageEl.appendChild(loadingGateEl);
+      // Safety ceiling so slow networks never permanently lock the UI
+      setTimeout(() => dismissLoadingGate(), 15000);
+    }
+
     // 1. 112-Year Contaminant Plumes Engine
     valleyPlumes = createValleyPlumesController();
     const initialContams = getCheckedContaminants();
@@ -1091,12 +1161,14 @@ function init() {
       .then(({ summary }) => {
         if (summary) valleySummaryCache = summary;
         updateScrubberReadout();
+        markGateStep("plumes", "done");
       })
       .catch((err) => {
         console.warn("[app] Failed to initialize valley plumes:", err);
         markDataUnavailable();
         const statsEl = $("valley-year-stats");
         if (statsEl) statsEl.textContent = "Datasets not hosted on this preview · see How the Model Works";
+        markGateStep("plumes", "error");
       });
 
     // 2. Verified Contamination Source Pins
@@ -1123,11 +1195,17 @@ function init() {
       year: currentYear,
       activeContaminants: initialContams,
     });
-    verifiedSources.load().catch((err) => {
-      console.warn("[app] Failed to load verified sources:", err);
-      if (countEls.verifiedSources) countEls.verifiedSources.textContent = "—";
-      markDataUnavailable();
-    });
+    verifiedSources
+      .load()
+      .then(() => {
+        markGateStep("sources", "done");
+      })
+      .catch((err) => {
+        console.warn("[app] Failed to load verified sources:", err);
+        if (countEls.verifiedSources) countEls.verifiedSources.textContent = "—";
+        markDataUnavailable();
+        markGateStep("sources", "error");
+      });
 
     // 3. Cursor & tap concentration readout on Leaflet map
     waterMap.map.on("mousemove", (e) => {
@@ -1684,9 +1762,13 @@ function init() {
             if (noteEl) noteEl.textContent = "USGS feed unavailable";
           }),
         fetchJson("data/wells.geojson")
-          .then((d) => waterMap.setWellsData(d))
+          .then((d) => {
+            waterMap.setWellsData(d);
+            markGateStep("wells", "done");
+          })
           .catch(() => {
             if (countEls.wells) countEls.wells.textContent = "—";
+            markGateStep("wells", "error");
           }),
         fetchJson("data/wells_summary.json")
           .then((s) => renderWellsSummary($("wells-summary-container"), s))
